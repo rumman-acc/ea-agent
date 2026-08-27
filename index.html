@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fluid EA — License Optimization | The Agentic Layer for SAP LeanIX</title>
+<title>Fluid EA: License Optimization | The Agentic Layer for SAP LeanIX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* ---- Fluid EA palette (primary) — navy / teal / blue, deepened for a premium finish ---- */
+  /* ---- Fluid EA palette (primary), navy / teal / blue, deepened for a premium finish ---- */
   --navy:#0a1322; --slate:#1b2a42; --teal:#0d9488; --teal-dark:#0b5f57; --blue:#2563eb; --blue-light:#3b82f6;
   --success:#059669; --success-bg:#d1fae5; --success-border:#6ee7b7;
   --warning:#d97706; --warning-bg:#fef3c7; --warning-border:#fcd34d;
@@ -32,6 +32,7 @@
   --brand-gradient-deep:linear-gradient(135deg, var(--blue-deep) 0%, var(--teal-deep) 100%);
   --brand-gradient-wash:linear-gradient(120deg, rgba(37,99,235,.07) 0%, rgba(13,148,136,.08) 100%);
   --navy-gradient:linear-gradient(150deg, var(--navy) 0%, var(--slate) 58%, #17233c 100%);
+  --header-navy-gradient:linear-gradient(150deg, #060b15 0%, #0f1830 58%, #0c1526 100%);
   --ring-blue:0 0 0 3px rgba(37,99,235,.16);
   --ring-teal:0 0 0 3px rgba(13,148,136,.15);
   --scrollbar-track:#eef1f6; --scrollbar-thumb:#c2ccd9; --scrollbar-thumb-hover:#9fb0c4;
@@ -53,7 +54,7 @@
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
 body{
-  font-family:var(--sans); color:var(--text); font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  font-family:var(--lexend); color:var(--text); font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
   background:
     radial-gradient(1200px 560px at 10% -10%, rgba(37,99,235,.09), transparent 60%),
     radial-gradient(980px 500px at 97% 4%, rgba(13,148,136,.09), transparent 58%),
@@ -77,9 +78,9 @@ a{color:var(--blue); text-decoration:none;}
 /* ================= HEADER (ea-client look) ================= */
 header.topbar{
   background:
-    radial-gradient(420px 90px at 14% 0%, rgba(37,99,235,.20), transparent 65%),
-    radial-gradient(420px 90px at 88% 0%, rgba(13,148,136,.18), transparent 65%),
-    var(--navy-gradient);
+    radial-gradient(420px 90px at 14% 0%, rgba(37,99,235,.10), transparent 65%),
+    radial-gradient(420px 90px at 88% 0%, rgba(13,148,136,.09), transparent 65%),
+    var(--header-navy-gradient);
   color:#fff; padding:0 24px; height:56px; display:flex; align-items:center; gap:13px;
   position:sticky; top:0; z-index:100;
   box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 8px 22px rgba(10,19,34,.22);
@@ -103,15 +104,20 @@ header.topbar::after{
 /* ================= SHELL / NAV ================= */
 .shell{display:grid; grid-template-columns:226px 1fr; min-height:calc(100vh - 56px); transition:grid-template-columns .2s var(--ease);}
 .shell.nav-collapsed{grid-template-columns:60px 1fr;}
-.nav{border-right:1px solid var(--border); background:linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%); padding:16px 0; position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; overflow-x:hidden; transition:width .2s var(--ease);}
-.nav-toggle-row{display:flex; justify-content:flex-end; padding:0 12px 10px;}
-.nav.collapsed .nav-toggle-row{justify-content:center;}
-.nav-toggle{background:none; border:1px solid var(--border); border-radius:6px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; color:var(--muted); transition:all .15s var(--ease); flex-shrink:0;}
+.nav{border-right:1px solid var(--border); background:linear-gradient(180deg, rgba(37,99,235,.04) 0%, rgba(13,148,136,.04) 100%), linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%); padding:16px 0; position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; overflow-x:hidden; transition:width .2s var(--ease);}
+.nav-toggle-row{display:flex; justify-content:flex-start; padding:0 16px 10px;}
+.nav.collapsed .nav-toggle-row{justify-content:center; padding:0 0 10px;}
+.nav-toggle{background:none; border:1px solid var(--border); border-radius:6px; height:28px; padding:0 10px; display:flex; align-items:center; gap:8px; color:var(--muted); transition:all .15s var(--ease); flex-shrink:0;}
+.nav.collapsed .nav-toggle{width:26px; height:26px; padding:0; justify-content:center;}
+.nav-toggle-ic{display:flex; flex-shrink:0;}
+.nav-toggle-label{font-size:12px; font-weight:600; white-space:nowrap;}
+.nav.collapsed .nav-toggle-label{display:none;}
 .nav-toggle:hover{background:var(--border-light); color:var(--navy);}
-.nav h6{font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--ink2); padding:16px 16px 6px; font-weight:700; white-space:nowrap;}
-.nav h6:first-child{padding-top:4px;}
+.nav h6{font-size:10px; text-transform:uppercase; letter-spacing:1.4px; color:var(--muted); padding:18px 16px 8px 20px; font-weight:800; white-space:nowrap; background:var(--border-light); border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); margin-top:6px; position:relative;}
+.nav h6::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--brand-gradient);}
+.nav h6:first-child{padding-top:10px; margin-top:0; border-top:0;}
 .nav.collapsed h6{display:none;}
-.nav button{display:flex; width:100%; align-items:center; gap:10px; background:none; border:0; text-align:left; padding:9px 16px; color:var(--ink2); font-size:13px; border-left:2.5px solid transparent; transition:all .15s var(--ease); white-space:nowrap;}
+.nav button{display:flex; width:100%; align-items:center; gap:10px; background:none; border:0; text-align:left; padding:9px 16px 9px 26px; color:var(--ink2); font-size:12.5px; font-weight:500; border-left:2.5px solid transparent; transition:all .15s var(--ease); white-space:nowrap;}
 .nav.collapsed button{justify-content:center; padding:9px 0;}
 .nav button:hover{background:var(--border-light);}
 .nav button.on{color:var(--navy); font-weight:700; border-left-color:var(--teal); background:linear-gradient(90deg,var(--teal-bg) 0%,rgba(13,148,136,.03) 100%); box-shadow:inset 0 1px 0 rgba(13,148,136,.06);}
@@ -124,6 +130,16 @@ header.topbar::after{
 .nav button.on .dot-n{background:var(--teal); color:#fff; box-shadow:0 0 0 3px rgba(13,148,136,.14);}
 .nav button:not(.on) .dot-n{background:var(--border-light); color:var(--muted);}
 
+/* ---- text should only move to the next line once the current line is full: flex/grid
+   children default to shrinking before their own content needs to wrap, which reads as
+   an early, unnecessary break. Pin the labels/icons that shouldn't shrink instead. ---- */
+.step{flex-shrink:0;}
+.step .num{flex-shrink:0;}
+.nav button .ic,.nav button .dot-n{flex-shrink:0;}
+.stat::before,.agent::before{flex-shrink:0;}
+.tag,.pill,.btn,.dtab,.ptab,th,.step span:last-child{white-space:nowrap;}
+h1,h2,h3,p,.lede,.note,.desc,.body,td,li,.boundary ul,.n,.v,.k,.ucn{overflow-wrap:normal; word-break:normal; hyphens:none;}
+
 /* ================= MAIN ================= */
 .main-wrap{display:flex; flex-direction:column; min-height:calc(100vh - 56px);}
 main.content{padding:28px 36px 60px; max-width:1520px; flex:1; width:100%;}
@@ -131,6 +147,18 @@ main.content{padding:28px 36px 60px; max-width:1520px; flex:1; width:100%;}
 h1{font-size:22px; font-weight:700; letter-spacing:-.5px; color:var(--navy);}
 h2{font-size:14px; font-weight:700; letter-spacing:-.2px;}
 .lede{color:var(--muted); font-size:13.5px; max-width:100%; margin-top:6px; line-height:1.65;}
+
+/* ---- page banner: one consistent header strip for every screen (item 7) ---- */
+.page-banner{
+  position:relative; overflow:hidden;
+  background:var(--brand-gradient-wash), linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%);
+  border:1px solid var(--border); border-radius:12px;
+  padding:20px 24px 18px; margin-bottom:22px; box-shadow:var(--shadow-xs);
+}
+.page-banner::before{content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--brand-gradient); opacity:.65;}
+.page-banner .eyebrow{margin-bottom:6px;}
+.page-banner h1{margin-bottom:0;}
+.page-banner .lede{margin-top:7px; max-width:900px;}
 .page{display:none;}
 .page.on{display:block;}
 section{margin-top:22px;}
@@ -200,7 +228,7 @@ tr:hover td{background:var(--bg);}
 
 /* ================= AGENTS ================= */
 .agent{border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(165deg,#ffffff 0%,#fdfefe 70%); padding:16px 16px 16px 18px; box-shadow:var(--shadow-sm); transition:box-shadow .15s var(--ease), border-color .15s var(--ease); position:relative; overflow:hidden;}
-.agent:hover{box-shadow:var(--shadow-md); border-color:var(--blue-light);}
+.agent:hover{box-shadow:var(--shadow-md); border-color:var(--blue-light); transform:translateY(-1px);}
 .agent::before{content:''; position:absolute; top:0; left:0; bottom:0; width:4px;}
 .agent.a-auto::before{background:var(--blue);}
 .agent.a-rule::before{background:var(--muted-light);}
@@ -211,6 +239,52 @@ tr:hover td{background:var(--bg);}
 .agent .desc{font-size:12.5px; color:var(--ink2); margin-top:8px; line-height:1.55; padding-top:8px; border-top:1px solid var(--border-light);}
 .agent-group-head{grid-column:1/-1; font-size:12px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.5px; margin:18px 0 2px; padding-bottom:6px; border-bottom:1px solid var(--border);}
 .agent-group-head:first-child{margin-top:0;}
+
+/* ================= AGENT CONSOLE ================= */
+.ac-group{margin-bottom:26px;}
+.ac-group-head{font-size:12px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px;}
+.ac-group-head .rp-count{font-family:var(--mono); font-size:10px; color:var(--muted-light); font-weight:600; text-transform:none; letter-spacing:0;}
+.ac-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px;}
+.ac-card{border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(165deg,#ffffff 0%,#fdfefe 70%); box-shadow:var(--shadow-sm); position:relative; overflow:hidden; transition:box-shadow .15s var(--ease), border-color .15s var(--ease);}
+.ac-card:hover{box-shadow:var(--shadow-md); border-color:var(--blue-light); transform:translateY(-1px);}
+.ac-card::before{content:''; position:absolute; top:0; left:0; bottom:0; width:4px;}
+.ac-card.st-active::before{background:var(--success);}
+.ac-card.st-paused::before{background:var(--warning);}
+.ac-card.st-stopped::before{background:var(--danger);}
+.ac-card-body{padding:14px 16px 14px 19px;}
+.ac-top{display:flex; align-items:flex-start; gap:8px;}
+.ac-name{font-size:13px; font-weight:700; color:var(--navy); flex:1; min-width:0;}
+.ac-status-pill{font-family:var(--lexend); font-size:10px; font-weight:700; letter-spacing:.3px; padding:3px 9px; border-radius:20px; white-space:nowrap; flex-shrink:0; display:inline-flex; align-items:center; gap:5px;}
+.ac-status-pill::before{content:''; width:6px; height:6px; border-radius:50%; flex-shrink:0;}
+.ac-status-pill.st-active{color:var(--success); background:var(--success-bg);}
+.ac-status-pill.st-active::before{background:var(--success);}
+.ac-status-pill.st-paused{color:var(--warning); background:var(--warning-bg);}
+.ac-status-pill.st-paused::before{background:var(--warning);}
+.ac-status-pill.st-stopped{color:var(--danger); background:var(--danger-bg);}
+.ac-status-pill.st-stopped::before{background:var(--danger);}
+.ac-meta{font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:5px;}
+.ac-metrics{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:12px;}
+.ac-metric{text-align:left;}
+.ac-metric .mk{font-size:9.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted-light); font-weight:600;}
+.ac-metric .mv{font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink); margin-top:2px;}
+.ac-token-row{margin-top:12px;}
+.ac-token-label{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-bottom:4px;}
+.ac-token-label b{color:var(--ink2); font-weight:600;}
+.ac-controls{display:flex; gap:6px; margin-top:13px; flex-wrap:wrap;}
+.ac-btn{border:1px solid var(--border); background:#fff; border-radius:7px; padding:6px 10px; font-size:11.5px; font-weight:600; color:var(--ink2); transition:all .15s var(--ease); flex-shrink:0;}
+.ac-btn:hover:not(:disabled){box-shadow:var(--shadow-sm); transform:translateY(-1px);}
+.ac-btn:disabled{opacity:.35; cursor:not-allowed;}
+.ac-btn.go{color:var(--success); border-color:var(--success-border);}
+.ac-btn.pause{color:var(--warning); border-color:var(--warning-border);}
+.ac-btn.stop{color:var(--danger); border-color:var(--danger-bg);}
+.ac-btn.cfg{margin-left:auto;}
+.ac-settings{display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-light); gap:10px;}
+.ac-settings.open{display:grid; grid-template-columns:1fr 1fr;}
+.ac-field label{display:block; font-size:10px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted-light); font-weight:600; margin-bottom:4px;}
+.ac-field input{width:100%; border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-family:var(--mono); font-size:12px; color:var(--ink);}
+.ac-field input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(13,148,136,.1);}
+.ac-settings .ac-save{}
+.ac-settings-actions{grid-column:1/-1; display:flex; gap:8px;}
 
 /* ================= APPROVALS ================= */
 .ap-detail{margin-top:16px;}
@@ -303,10 +377,34 @@ tr:hover td{background:var(--bg);}
 .enhance-btn:active{transform:translateY(-50%) scale(.94);}
 .enhance-hint{position:absolute; top:-26px; right:4px; font-family:var(--lexend); font-size:10.5px; font-weight:600; color:#fff; background:var(--navy-gradient); padding:3px 10px; border-radius:20px; opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease); transform:translateY(4px); box-shadow:var(--shadow-sm); white-space:nowrap; z-index:2;}
 .enhance-hint.show{opacity:1; transform:translateY(0);}
+.chips{background:linear-gradient(165deg,rgba(37,99,235,.035) 0%,rgba(13,148,136,.04) 100%); border:1px solid var(--border-light); border-radius:12px; padding:14px;}
 .chips h6{font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--muted-light); margin-bottom:8px; font-weight:700;}
 .chips button{display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:12.5px; color:var(--ink2); line-height:1.5; transition:all .15s var(--ease); box-shadow:var(--shadow-xs);}
 .chips button:hover{border-color:var(--teal); background:var(--teal-bg); box-shadow:var(--shadow-sm);}
 .chips button b{display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:2px;}
+
+/* ---- request-page pattern accordion (replaces the flat templatised-use-case chip list) ---- */
+.req-pattern{border:1px solid var(--border); border-radius:10px; background:#fff; margin-bottom:10px; overflow:hidden; box-shadow:var(--shadow-xs); transition:border-color .15s var(--ease), box-shadow .15s var(--ease), transform .15s var(--ease); position:relative;}
+.req-pattern::before{content:''; position:absolute; top:0; left:0; bottom:0; width:3px; background:var(--pattern-accent,var(--teal)); opacity:.85;}
+.req-pattern:hover{box-shadow:var(--shadow-sm); transform:translateY(-1px);}
+.req-pattern.open{border-color:var(--pattern-accent,var(--teal-l)); box-shadow:var(--shadow-sm);}
+.req-pattern-head{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:0; padding:12px 12px 12px 15px; font-size:12px; font-weight:700; color:var(--navy); cursor:pointer; flex-shrink:0;}
+.req-pattern-head:hover{background:var(--border-light);}
+.req-pattern-head .rp-name{font-size:12px; font-weight:700; color:var(--navy); flex:1; min-width:0;}
+.req-pattern-head .rp-side{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;}
+.req-pattern-head .badge{font-family:var(--mono); font-size:8.5px; font-weight:600; letter-spacing:.3px; color:var(--muted); background:var(--border-light); border:1px solid var(--border); border-radius:20px; padding:2px 7px; white-space:nowrap;}
+.req-pattern-head .rp-count{font-family:var(--mono); font-size:9.5px; color:var(--pattern-accent,var(--muted-light)); font-weight:700; white-space:nowrap;}
+.req-pattern-head .rp-chev{font-size:10px; color:var(--muted-light); transition:transform .2s var(--ease); flex-shrink:0;}
+.req-pattern.open .req-pattern-head .rp-chev{transform:rotate(180deg); color:var(--pattern-accent,var(--teal));}
+.req-pattern-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows .22s var(--ease);}
+.req-pattern.open .req-pattern-body{grid-template-rows:1fr;}
+.req-pattern-body>div{overflow:hidden;}
+.req-uc-btn{display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:var(--border-light); border:0; border-top:1px solid var(--border); padding:9px 12px 9px 20px; font-size:11.5px; font-weight:600; color:var(--ink2); transition:all .15s var(--ease);}
+.req-uc-btn .req-uc-dot{width:5px; height:5px; border-radius:50%; background:var(--pattern-accent,var(--muted-light)); flex-shrink:0; opacity:.7;}
+.req-uc-btn:not(:disabled):hover{background:color-mix(in srgb, var(--pattern-accent,var(--teal)) 12%, white); color:var(--navy); padding-left:24px;}
+.req-uc-btn:not(:disabled):hover .req-uc-dot{opacity:1;}
+.req-uc-btn:disabled{color:var(--muted-light); cursor:not-allowed;}
+.req-uc-btn:disabled .req-uc-dot{opacity:.3;}
 
 /* ================= INPUT / OUTPUT SOURCES ================= */
 .io-block{border-radius:10px; padding:14px 16px; border:1px solid var(--border);}
@@ -444,6 +542,7 @@ tr.new-row{animation:flash 1.6s var(--ease);}
 .chat-col{flex:1; min-width:0;}
 .detail-col{flex:1; min-width:0; display:none;}
 .chat-wide-card, .detail-card{height:680px; display:flex; flex-direction:column;}
+.chat-wide-card{background:linear-gradient(155deg,#ffffff 0%,#f9fbff 42%,#f5faf9 100%);}
 .chat-wide-card .card-pad{flex:1; display:flex; flex-direction:column; min-height:0; padding:24px 26px;}
 .chat-layout{flex:1; min-height:0; align-items:stretch;}
 .chat-layout.run-active{grid-template-columns:1fr;}
@@ -467,11 +566,13 @@ tr.new-row{animation:flash 1.6s var(--ease);}
 .ptab .badge{font-family:var(--mono); font-size:9.5px; opacity:.75; margin-left:7px;}
 .pattern-intro{font-size:12.5px; color:var(--muted); margin-bottom:16px; line-height:1.65; max-width:820px;}
 .uc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px;}
-.uc-card{border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(165deg,#ffffff 0%,#fdfefe 70%); padding:16px 17px; box-shadow:var(--shadow-sm); transition:all .15s var(--ease); position:relative;}
+.uc-card{border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(165deg,#ffffff 0%,#fdfefe 70%); padding:16px 17px 16px 20px; box-shadow:var(--shadow-sm); transition:all .15s var(--ease); position:relative; overflow:hidden;}
+.uc-card.live::before{content:''; position:absolute; top:0; left:0; bottom:0; width:3px; background:var(--pattern-accent,var(--teal)); opacity:.85;}
 .uc-card.live{cursor:pointer;}
-.uc-card.live:hover{box-shadow:var(--shadow-md); transform:translateY(-1px); border-color:var(--teal);}
+.uc-card.live:hover{box-shadow:var(--shadow-md); transform:translateY(-1px); border-color:var(--pattern-accent,var(--teal));}
 .uc-card .ucn{font-size:13px; font-weight:700; color:var(--navy); line-height:1.4; margin-bottom:10px; min-height:36px;}
 .uc-card.pending{opacity:.72;}
+.pattern-ready-count{font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--teal); background:var(--teal-bg); border:1px solid var(--teal-l); border-radius:20px; padding:2px 9px; white-space:nowrap; margin-left:6px;}
 .detail-view{display:none; height:100%; overflow-y:auto;}
 .detail-view.on{display:block;}
 .detail-view .body{padding:16px 20px;}
@@ -541,7 +642,7 @@ tr.new-row{animation:flash 1.6s var(--ease);}
 }
 
 /* ============================================================================
-   APPLICATION REQUEST — DENSE WORKSPACE PASS
+   APPLICATION REQUEST, DENSE WORKSPACE PASS
    Scoped to #p-apprequest. Same navy/teal family, tightened and deepened.
    ========================================================================= */
 #p-apprequest{
@@ -762,17 +863,17 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <div class="page on" id="p-overview">
     <div class="eyebrow">operations</div>
     <h1>Overview</h1>
-    <p class="lede">Fluid EA Agents runs the multi-step, human-gated workflows above SAP LeanIX. LeanIX stays the system of record — nothing writes to it without an architect's approval.</p>
+    <p class="lede">Fluid EA Agents runs the multi-step, human-gated workflows above SAP LeanIX. LeanIX stays the system of record, nothing writes to it without an architect's approval.</p>
     <section class="grid g4">
       <div class="stat s-blue"><div class="k">Runs today <span class="info-ic" title="Interactive chat-initiated runs plus unattended batch runs started today.">i</span></div><div class="v" id="s-runs">18</div><div class="n">14 interactive · 4 batch</div></div>
-      <div class="stat s-amber"><div class="k">Awaiting approval <span class="info-ic" title="Items sitting in the Approvals queue, suspended until an architect decides.">i</span></div><div class="v" id="s-appr">3</div><div class="n">1 breaching SLA</div></div>
+      <div class="stat s-amber"><div class="k">Awaiting approval <span class="info-ic" title="Items sitting in the Architect Approvals queue, suspended until an architect decides.">i</span></div><div class="v" id="s-appr">3</div><div class="n">1 breaching SLA</div></div>
       <div class="stat s-teal"><div class="k">Committed to LeanIX <span class="info-ic" title="Runs that were approved, written to LeanIX, and sealed.">i</span></div><div class="v" id="s-comm">11</div><div class="n">sealed &amp; attributed</div></div>
-      <div class="stat s-red"><div class="k">Guardrail events <span class="info-ic" title="Times a policy check fired — PII detection, confidence routing, write-scope enforcement, or injection defence.">i</span></div><div class="v" id="s-guard">4</div><div class="n">2 blocked · 2 routed</div></div>
+      <div class="stat s-red"><div class="k">Guardrail events <span class="info-ic" title="Times a policy check fired, PII detection, confidence routing, write-scope enforcement, or injection defence.">i</span></div><div class="v" id="s-guard">4</div><div class="n">2 blocked · 2 routed</div></div>
     </section>
     <section class="card">
       <header><h2>System posture</h2><span class="tag t-ok">assisted only</span><span class="tag t-rule">no autonomous commit</span></header>
       <div class="body grid g2">
-        <div class="note">Every proposal requires a named human decision before any write. There is no confidence level at which Fluid EA Agents commits on its own — that is a product boundary, not a setting.</div>
+        <div class="note">Every proposal requires a named human decision before any write. There is no confidence level at which Fluid EA Agents commits on its own, that is a product boundary, not a setting.</div>
         <div class="note">All inference runs on internally deployed models inside the client perimeter. No fact sheet content leaves the network. The model router enforces this.</div>
       </div>
     </section>
@@ -780,9 +881,9 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
       <header><h2>Where work enters</h2></header>
       <table>
         <tr><th>Entry point</th><th>Who</th><th>Starts</th></tr>
-        <tr><td><b>Application Request</b></td><td>Business requester</td><td>An interactive run — no EA knowledge needed</td></tr>
-        <tr><td><b>Approvals queue</b></td><td>Architect</td><td>Resumes a suspended run on approval</td></tr>
-        <tr><td><b>Schedule</b></td><td>Unattended</td><td>Batch run — drafts land in the queue by morning</td></tr>
+        <tr><td><b>Application Request</b></td><td>Business requester</td><td>An interactive run, no EA knowledge needed</td></tr>
+        <tr><td><b>Architect Approvals queue</b></td><td>Architect</td><td>Resumes a suspended run on approval</td></tr>
+        <tr><td><b>Schedule</b></td><td>Unattended</td><td>Batch run, drafts land in the queue by morning</td></tr>
         <tr><td><b>LeanIX webhook</b></td><td>LeanIX itself</td><td>Resumes a run when a survey is completed</td></tr>
       </table>
     </section>
@@ -795,7 +896,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
         <div class="eyebrow">Workspace <span style="color:var(--muted3)">/</span> <span style="color:var(--ink2)">Application Request</span></div>
         <h1>Application Request</h1>
       </div>
-      <p class="lede">A business person describes what they need. Fluid EA Agents checks LeanIX, runs the agent pipeline, and — the moment a human decision is required — hands off to an architect in Approvals before resuming.</p>
+      <p class="lede">A business person describes what they need. Fluid EA Agents checks LeanIX, runs the agent pipeline, and hands off to an architect in Approvals the moment a human decision is required, before resuming.</p>
     </div>
 
     <div class="ar-banner" id="arBanner" style="display:none">
@@ -805,11 +906,13 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
           <div class="step-connector" id="conn1"></div>
           <div class="step" id="step2" title="Agents run the use case&#39;s workflow steps and assemble a draft output."><span class="num">2</span><span>AI Analysis &amp; Draft</span></div>
           <div class="step-connector" id="conn2"></div>
-          <div class="step" id="step3" title="The run is suspended until a named architect approves or rejects the draft — resolved right here in the chat."><span class="num">3</span><span>Architect Approval</span></div>
+          <div class="step" id="step3" title="The estimated per-run cost to execute this agent/agent family is calculated and shown to the architect before anything runs."><span class="num">3</span><span>Cost Estimation</span></div>
           <div class="step-connector" id="conn3"></div>
-          <div class="step" id="step4" title="After a second architect sign-off, the output and its audit trail are synced to the LeanIX inventory."><span class="num">4</span><span>Synced to LeanIX</span></div>
+          <div class="step" id="step4" title="The run is suspended until a named architect approves or rejects the draft, resolved right here in the chat."><span class="num">4</span><span>Architect Approval</span></div>
           <div class="step-connector" id="conn4"></div>
-          <div class="step" id="step5" title="A simulated ServiceNow ticket tracks the follow-up task through to resolution."><span class="num">5</span><span>ServiceNow Provisioning</span></div>
+          <div class="step" id="step5" title="After a second architect sign-off, the output and its audit trail are synced to the LeanIX inventory."><span class="num">5</span><span>Synced to LeanIX</span></div>
+          <div class="step-connector" id="conn5"></div>
+          <div class="step" id="step6" title="A simulated ServiceNow ticket tracks the follow-up task through to resolution."><span class="num">6</span><span>ServiceNow Provisioning</span></div>
         </div>
       </div>
       <button id="submitAnotherBtn" onclick="newConversation()">New Chat</button>
@@ -846,12 +949,8 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
                 </div>
               </div>
               <div class="chips" id="chipsCol">
-                <h6>Templatised use case</h6>
-                <button onclick="pickSuggestion('costwhatif')"><b>Cost What-If Analysis</b>Scenario Analysis · Business Architect Agent</button>
-                <button onclick="pickSuggestion('licenseopt')"><b>Licensing Optimization</b>Cost &amp; Financial Intelligence · Cost Intelligence Agent</button>
-                <button onclick="pickSuggestion('solutionreview')"><b>Automated Solution Reviews</b>Governance · Governance Agent</button>
-                <button onclick="pickSuggestion('techstandards')"><b>Technology Standards Compliance</b>Governance · Compliance Agent</button>
-                <button onclick="pickSuggestion('healthmon')"><b>Application Portfolio Health Monitoring</b>Portfolio Risk &amp; Health · Portfolio Health Agent</button>
+                <h6>Browse by pattern</h6>
+                <div id="reqPatternList"></div>
               </div>
             </div>
           </div>
@@ -938,11 +1037,11 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
 
             <div class="detail-view" id="view-servicenow">
         <section class="card" id="snowCard" style="display:none;margin-top:18px">
-          <header><h2>ServiceNow Provisioning</h2><span class="fstag sim" style="margin-left:auto">Simulated — no live integration</span></header>
+          <header><h2>ServiceNow Provisioning</h2><span class="fstag sim" style="margin-left:auto">Simulated, no live integration</span></header>
           <div class="body">
             <p class="dim" style="font-size:12.5px;margin-bottom:16px;line-height:1.6">LeanIX and ServiceNow are not integrated for this client today. The agent bridges the two by opening and tracking a follow-up ticket on the client's behalf.</p>
             <div class="sn-ticket-head">
-              <div><span class="sn-id" id="snId">—</span><span class="sn-short" id="snShort"></span></div>
+              <div><span class="sn-id" id="snId">N/A</span><span class="sn-short" id="snShort"></span></div>
               <span class="fstag draft" id="snStatusTag">Open</span>
             </div>
             <div class="sn-grid">
@@ -955,7 +1054,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
               <li id="snT1"><span class="ic"><span class="spinner"></span></span><span id="snT1txt">Ticket created from the approved run output…</span></li>
               <li id="snT2"><span class="ic">○</span><span id="snT2txt">Routed to assignment group and validated…</span></li>
               <li id="snT3"><span class="ic">○</span><span id="snT3txt">Follow-up task executed (simulated)…</span></li>
-              <li id="snT4"><span class="ic">○</span><span id="snT4txt">Stakeholders notified — task complete…</span></li>
+              <li id="snT4"><span class="ic">○</span><span id="snT4txt">Stakeholders notified, task complete…</span></li>
             </ul>
             <div class="sync-banner" id="snBanner" style="display:none"></div>
           </div>
@@ -965,7 +1064,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
             <div class="detail-view" id="view-savings">
         <section class="card" id="savingsCard" style="display:none;margin-top:18px">
           <header>
-            <div class="inv-head"><h2>Licensing Optimization — Savings Opportunities</h2><span class="count-badge" id="savCount"></span></div>
+            <div class="inv-head"><h2>Licensing Optimization: Savings Opportunities</h2><span class="count-badge" id="savCount"></span></div>
             <span class="dim mono" style="margin-left:auto;font-size:10px">sample run output</span>
           </header>
           <div class="body">
@@ -1013,7 +1112,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <div class="page" id="p-patterns">
     <div class="eyebrow">Workspace <span style="color:var(--muted3)">/</span> <span style="color:var(--ink2)">Repeatable Agent Patterns</span></div>
     <h1>Repeatable Agent Patterns</h1>
-    <p class="lede">Rather than 30 disconnected point solutions, Fluid EA productizes 3 repeatable agent patterns — same 1-orchestrator + 4-specialist shape, re-pointed at different data. Each pattern groups the use cases that share that shape.</p>
+    <p class="lede">Rather than 30 disconnected point solutions, Fluid EA productizes 3 repeatable agent patterns, same 1-orchestrator + 4-specialist shape, re-pointed at different data. Each pattern groups the use cases that share that shape.</p>
     <div class="ptabs" id="ptabsRow"></div>
     <div id="patternBody"></div>
   </div>
@@ -1021,7 +1120,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <!-- ===== AGENTS ===== -->
   <div class="page" id="p-agents">
     <div class="eyebrow">Layer 2 · LeanIX-native</div>
-    <h1>Agents <span class="info-ic" title="A narrow, single-purpose unit with a fixed input/output shape and a confidence score — not a general-purpose assistant.">i</span></h1>
+    <h1>Agents <span class="info-ic" title="A narrow, single-purpose unit with a fixed input/output shape and a confidence score, not a general-purpose assistant.">i</span></h1>
     <p class="lede">Six narrow units. Each has a fixed input/output shape, emits a confidence score, and lists the evidence it used. None holds a credential and none writes to LeanIX directly.</p>
     <section class="grid g2" id="agentGrid"></section>
     <section class="card" style="margin-top:16px">
@@ -1029,7 +1128,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
       <table>
         <tr><th>Decision</th><th>How</th><th>Why</th></tr>
         <tr><td>Parse a free-text request</td><td><span class="tag t-auto">model</span></td><td>No rule can read prose</td></tr>
-        <tr><td>Which lifecycle branch</td><td><span class="tag t-rule">rule</span></td><td>Lifecycle is an enum — a switch statement</td></tr>
+        <tr><td>Which lifecycle branch</td><td><span class="tag t-rule">rule</span></td><td>Lifecycle is an enum, a switch statement</td></tr>
         <tr><td>Compare two descriptions</td><td><span class="tag t-auto">model</span></td><td>Semantic judgment, no rule available</td></tr>
         <tr><td>Capability overlap</td><td><span class="tag t-rule">graph</span></td><td>Derived from the LeanIX relation graph</td></tr>
         <tr><td>Who reviews this</td><td><span class="tag t-rule">rule</span></td><td>Responsible subscription role</td></tr>
@@ -1042,8 +1141,8 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <!-- ===== APPROVALS ===== -->
   <div class="page" id="p-approvals">
     <div class="eyebrow">Layer 0 · in-LeanIX surface</div>
-    <h1>Approvals</h1>
-    <p class="lede">In production this renders inside the LeanIX workspace as a custom report. Approving sets the LeanIX quality seal — and if the item came from an Application Request run, deciding here resumes that run automatically.</p>
+    <h1>Architect Approvals</h1>
+    <p class="lede">In production this renders inside the LeanIX workspace as a custom report. Approving sets the LeanIX quality seal, and if the item came from an Application Request run, deciding here resumes that run automatically.</p>
     <section class="card">
       <header><h2>Queue</h2><span class="info-ic" title="Draft proposals waiting on a named architect decision before anything writes to LeanIX.">i</span><span class="tag t-wait" id="qct">3 waiting</span></header>
       <table id="queueTbl"></table>
@@ -1055,9 +1154,9 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <div class="page" id="p-audit">
     <div class="eyebrow">Cross-cutting · audit store</div>
     <h1>Audit</h1>
-    <p class="lede">LeanIX's changelog records <em>what</em> changed. This records <em>why it was proposed</em> — including field values as they were at read time.</p>
+    <p class="lede">LeanIX's changelog records <em>what</em> changed. This records <em>why it was proposed</em>, including field values as they were at read time.</p>
     <section class="card">
-      <header><h2>Decision records</h2><span class="info-ic" title="Why a proposal was made, not just what changed — field values captured at read time, plus who decided.">i</span><span class="tag t-rule" id="auct">0 records</span><span class="dim mono" style="margin-left:auto;font-size:10px">immutable · 7 yr retention</span></header>
+      <header><h2>Decision records</h2><span class="info-ic" title="Why a proposal was made, not just what changed: field values captured at read time, plus who decided.">i</span><span class="tag t-rule" id="auct">0 records</span><span class="dim mono" style="margin-left:auto;font-size:10px">immutable · 7 yr retention</span></header>
       <table id="auditTbl"></table>
     </section>
     <section class="card" id="recCard" style="display:none;margin-top:16px">
@@ -1070,7 +1169,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <div class="page" id="p-telemetry">
     <div class="eyebrow">Cross-cutting · telemetry</div>
     <h1>Telemetry</h1>
-    <p class="lede">Every outbound call passes through the tool broker. Rate limits on the LeanIX API — not model speed — are the real ceiling on batch throughput.</p>
+    <p class="lede">Every outbound call passes through the tool broker. Rate limits on the LeanIX API, not model speed, are the real ceiling on batch throughput.</p>
     <section class="grid g4">
       <div class="stat s-teal"><div class="k">Draft latency p95 <span class="info-ic" title="95th-percentile time from request received to draft assembled.">i</span></div><div class="v" id="t-lat">31s</div><div class="n">target &lt; 45s</div></div>
       <div class="stat s-amber"><div class="k">Inference spend <span class="info-ic" title="Model inference cost accrued today, against the daily cap.">i</span></div><div class="v" id="t-cost">$14.20</div><div class="n">cap $200/day</div></div>
@@ -1088,12 +1187,12 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
         <tr><td>Attribute extraction</td><td class="mono">312</td><td class="mono">local-8b</td><td class="mono">$1.90</td></tr>
         <tr><td>Description comparison</td><td class="mono">844</td><td class="mono">local-70b</td><td class="mono">$9.40</td></tr>
         <tr><td>Business case drafting</td><td class="mono">61</td><td class="mono">local-70b</td><td class="mono">$2.60</td></tr>
-        <tr><td>Branch selection</td><td class="mono">312</td><td class="dim">none — rule</td><td class="mono">$0.00</td></tr>
-        <tr><td>Overlap scoring</td><td class="mono">288</td><td class="dim">none — graph</td><td class="mono">$0.00</td></tr>
-        <tr><td>Licensing — extraction</td><td class="mono">300</td><td class="mono">local-8b</td><td class="mono">$1.80</td></tr>
-        <tr><td>Licensing — cost modeling</td><td class="mono">150</td><td class="mono">local-70b</td><td class="mono">$6.50</td></tr>
-        <tr><td>Licensing — rationalize</td><td class="mono">300</td><td class="dim">none — rule</td><td class="mono">$0.00</td></tr>
-        <tr><td>Licensing — reporting</td><td class="mono">40</td><td class="mono">local-70b</td><td class="mono">$2.20</td></tr>
+        <tr><td>Branch selection</td><td class="mono">312</td><td class="dim">none, rule</td><td class="mono">$0.00</td></tr>
+        <tr><td>Overlap scoring</td><td class="mono">288</td><td class="dim">none, graph</td><td class="mono">$0.00</td></tr>
+        <tr><td>Licensing, extraction</td><td class="mono">300</td><td class="mono">local-8b</td><td class="mono">$1.80</td></tr>
+        <tr><td>Licensing, cost modeling</td><td class="mono">150</td><td class="mono">local-70b</td><td class="mono">$6.50</td></tr>
+        <tr><td>Licensing, rationalize</td><td class="mono">300</td><td class="dim">none, rule</td><td class="mono">$0.00</td></tr>
+        <tr><td>Licensing, reporting</td><td class="mono">40</td><td class="mono">local-70b</td><td class="mono">$2.20</td></tr>
       </table>
     </section>
   </div>
@@ -1106,7 +1205,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
     <section class="grid g3">
       <div class="stat s-teal"><div class="k">Architect agreement <span class="info-ic" title="Share of the held-out set where the model's verdict matches the architect's confirmed answer.">i</span></div><div class="v">78.4%</div><div class="n">target &gt; 75%</div></div>
       <div class="stat s-blue"><div class="k">Held-out set <span class="info-ic" title="Applications with architect-confirmed answers, re-run on every prompt or model change.">i</span></div><div class="v">120</div><div class="n">confirmed apps</div></div>
-      <div class="stat s-teal"><div class="k">Invalid capability IDs <span class="info-ic" title="Model outputs referencing a capability ID that does not exist in the workspace — should always be zero.">i</span></div><div class="v">0</div><div class="n">output constrained</div></div>
+      <div class="stat s-teal"><div class="k">Invalid capability IDs <span class="info-ic" title="Model outputs referencing a capability ID that does not exist in the workspace, should always be zero.">i</span></div><div class="v">0</div><div class="n">output constrained</div></div>
     </section>
     <section class="card" style="margin-top:16px">
       <header><h2>Per-agent agreement</h2></header>
@@ -1116,12 +1215,12 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
       <header><h2>Regression history</h2></header>
       <table>
         <tr><th>Run</th><th>Change</th><th>Agreement</th><th>Verdict</th></tr>
-        <tr><td class="mono">ev-0094</td><td>intake prompt v12 — tightened user-count extraction</td><td class="mono">78.4%</td><td><span class="tag t-ok">shipped</span></td></tr>
+        <tr><td class="mono">ev-0094</td><td>intake prompt v12, tightened user-count extraction</td><td class="mono">78.4%</td><td><span class="tag t-ok">shipped</span></td></tr>
         <tr><td class="mono">ev-0093</td><td>router: description compare moved to local-70b</td><td class="mono">77.9%</td><td><span class="tag t-ok">shipped</span></td></tr>
-        <tr><td class="mono">ev-0092</td><td>overlap weights — raised capability relation to 0.5</td><td class="mono">76.1%</td><td><span class="tag t-ok">shipped</span></td></tr>
-        <tr><td class="mono">ev-0091</td><td>intake prompt v11 — merged hosting + data fields</td><td class="mono">71.2%</td><td><span class="tag t-bad">rolled back</span></td></tr>
+        <tr><td class="mono">ev-0092</td><td>overlap weights, raised capability relation to 0.5</td><td class="mono">76.1%</td><td><span class="tag t-ok">shipped</span></td></tr>
+        <tr><td class="mono">ev-0091</td><td>intake prompt v11, merged hosting + data fields</td><td class="mono">71.2%</td><td><span class="tag t-bad">rolled back</span></td></tr>
       </table>
-      <div class="body"><div class="note">ev-0091 is the reason this page exists. Agreement fell 5 points on a change that looked like a simplification — caught before a single client record was touched.</div></div>
+      <div class="body"><div class="note">ev-0091 is the reason this page exists. Agreement fell 5 points on a change that looked like a simplification, caught before a single client record was touched.</div></div>
     </section>
   </div>
 
@@ -1137,7 +1236,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
         <tr><td><b>Write-scope enforcement</b><div class="dim" style="font-size:12px;margin-top:2px">Denies mutations outside approved fact sheet types</div></td><td><span class="tag t-ok">on</span></td></tr>
         <tr><td><b>Confidence routing</b><div class="dim" style="font-size:12px;margin-top:2px">Below 0.60 → collect via survey, not guess</div></td><td><span class="tag t-ok">on</span></td></tr>
       </table></div>
-      <div class="card"><header><h2>Confidence bands</h2><span class="info-ic" title="Confidence changes how a draft is surfaced to the architect — it never decides whether a human reviews it.">i</span></header><div class="body">
+      <div class="card"><header><h2>Confidence bands</h2><span class="info-ic" title="Confidence changes how a draft is surfaced to the architect, it never decides whether a human reviews it.">i</span></header><div class="body">
         <table>
           <tr><th>Score</th><th>Behaviour</th></tr>
           <tr><td class="mono">≥ 0.85</td><td>Draft for review</td></tr>
@@ -1149,7 +1248,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
     </section>
     <section class="card" style="margin-top:16px">
       <header><h2>Event log</h2><span class="tag t-rule" id="grct">0 events</span></header>
-      <div class="body" id="grLog"><p class="dim">No events yet. Start a run on Application Request — the write-scope check fires once an architect approves, and the sync-to-LeanIX gate fires once a run trace completes.</p></div>
+      <div class="body" id="grLog"><p class="dim">No events yet. Start a run on Application Request, the write-scope check fires once an architect approves, and the sync-to-LeanIX gate fires once a run trace completes.</p></div>
     </section>
   </div>
 
@@ -1159,7 +1258,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
     <h1>Identity</h1>
     <p class="lede">Two identities matter: the human who approved, and the account that wrote. If a single service account writes everything, the LeanIX changelog says "API user" for every change.</p>
     <section class="grid g2">
-      <div class="card"><header><h2>Write identity</h2><span class="info-ic" title="The account credited in the LeanIX changelog for a given write — kept distinct from the account used for reads.">i</span><span class="tag t-ok">on-behalf-of</span></header><div class="body">
+      <div class="card"><header><h2>Write identity</h2><span class="info-ic" title="The account credited in the LeanIX changelog for a given write, kept distinct from the account used for reads.">i</span><span class="tag t-ok">on-behalf-of</span></header><div class="body">
         <p style="font-size:13px;line-height:1.6">Approved writes carry the approving architect's identity. A scoped technical account handles reads and batch work only.</p>
         <table style="margin-top:12px">
           <tr><th>Purpose</th><th>Identity</th><th>Scope</th></tr>
@@ -1171,7 +1270,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
       <div class="card"><header><h2>Trust boundary</h2><span class="info-ic" title="What runs inside the client's own perimeter versus what, if anything, is allowed to egress.">i</span></header><div class="body">
         <div class="boundary">
           <h4>Inside the client perimeter</h4>
-          <ul><li>Fluid EA Agents orchestration and all six agents</li><li>Model inference — internally deployed only</li><li>Run state and the audit store</li><li>Secrets and token exchange</li></ul>
+          <ul><li>Fluid EA Agents orchestration and all six agents</li><li>Model inference, internally deployed only</li><li>Run state and the audit store</li><li>Secrets and token exchange</li></ul>
         </div>
         <div class="note" style="margin-top:12px">Nothing egresses except calls to systems the client already operates. No fact sheet content is sent to any external service.</div>
       </div></div>
@@ -1192,7 +1291,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <div class="page" id="p-integrations">
     <div class="eyebrow">Layer 3 · integration</div>
     <h1>Integrations</h1>
-    <p class="lede">LeanIX is not one connection — it is six, each with its own auth scope, rate limit and failure mode. The external half carries the data that makes Fluid EA Agents defensible.</p>
+    <p class="lede">LeanIX is not one connection, it is six, each with its own auth scope, rate limit and failure mode. The external half carries the data that makes Fluid EA Agents defensible.</p>
     <section class="card">
       <header><h2>LeanIX interfaces</h2><span class="info-ic" title="Direct, typed connections to specific LeanIX APIs rather than one generic abstraction layer.">i</span><span class="tag t-ok">deep, not abstracted</span></header>
       <table id="lxTbl"></table>
@@ -1210,7 +1309,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
           <tr><td>Application subtypes</td><td class="mono">business-application, deployment, microservice</td><td><span class="tag t-ok">ok</span></td></tr>
           <tr><td>Capability tree</td><td class="mono">L1–L3 · 1,504 nodes</td><td><span class="tag t-ok">indexed</span></td></tr>
           <tr><td>Fit fields</td><td class="mono">functionalSuitability, technicalSuitability</td><td><span class="tag t-ok">ok</span></td></tr>
-          <tr><td>Quality seal</td><td class="mono">qualitySeal — writable</td><td><span class="tag t-ok">ok</span></td></tr>
+          <tr><td>Quality seal</td><td class="mono">qualitySeal, writable</td><td><span class="tag t-ok">ok</span></td></tr>
           <tr><td>TEI scoring</td><td class="dim">not present</td><td><span class="tag t-wait">needs meta model change</span></td></tr>
         </table>
         <div class="note" style="margin-top:14px">TEI is a real dependency: the Total Economic Impact use case cannot write back until six scoring dimensions are added to this workspace's meta model.</div>
@@ -1222,7 +1321,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
   <div class="page" id="p-solutiondesign">
     <div class="eyebrow">Reference architecture</div>
     <h1>Solution Design</h1>
-    <p class="lede">Five layers from experience surfaces down to systems of record — Layer 0 intake, Layer 1 orchestration, Layer 2 LeanIX-native agents, Layer 3 integration, Layer 4 systems of record. A cross-cutting column carries identity, audit, telemetry, evaluation and guardrails through every layer.</p>
+    <p class="lede">Five layers from experience surfaces down to systems of record, Layer 0 intake, Layer 1 orchestration, Layer 2 LeanIX-native agents, Layer 3 integration, Layer 4 systems of record. A cross-cutting column carries identity, audit, telemetry, evaluation and guardrails through every layer.</p>
     <section class="card">
       <header>
         <h2>Fluid EA Agents Reference Architecture</h2>
@@ -1247,7 +1346,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
             <rect x="0" y="0" width="680" height="656" fill="#ffffff"/>
 
             <rect x="40" y="40" width="460" height="90" rx="14" fill="none" stroke="#2563eb" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
-            <text x="52" y="60" font-size="11" font-weight="700" letter-spacing="0.4" fill="#2563eb">LAYER 0 — EXPERIENCE SURFACES</text>
+            <text x="52" y="60" font-size="11" font-weight="700" letter-spacing="0.4" fill="#2563eb">LAYER 0: EXPERIENCE SURFACES</text>
             <rect x="50.0" y="70" width="137.33333333333334" height="48" rx="8" fill="#eff4ff" stroke="#2563eb" stroke-width="1"/>
             <text x="118.66666666666667" y="90.0" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">In-LeanIX review</text>
             <text x="118.66666666666667" y="108.0" font-size="11.5" fill="#2563eb" text-anchor="middle">Primary surface</text>
@@ -1259,7 +1358,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
             <text x="421.33333333333337" y="108.0" font-size="11.5" fill="#2563eb" text-anchor="middle">Queue and SLA</text>
             <line x1="270.0" y1="130" x2="270.0" y2="144" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sd-arrow)"/>
             <rect x="40" y="146" width="460" height="100" rx="14" fill="none" stroke="#4f46e5" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
-            <text x="52" y="166" font-size="11" font-weight="700" letter-spacing="0.4" fill="#4f46e5">LAYER 1 — ORCHESTRATION CORE</text>
+            <text x="52" y="166" font-size="11" font-weight="700" letter-spacing="0.4" fill="#4f46e5">LAYER 1: ORCHESTRATION CORE</text>
             <rect x="50.0" y="178" width="99.5" height="56" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1"/>
             <text x="99.75" y="202.0" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Run manager</text>
             <text x="99.75" y="220.0" font-size="11.5" fill="#4f46e5" text-anchor="middle">State, resume</text>
@@ -1274,7 +1373,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
             <text x="440.25" y="220.0" font-size="11.5" fill="#4f46e5" text-anchor="middle">All egress</text>
             <line x1="213.25" y1="246" x2="213.25" y2="260" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sd-arrow)"/>
             <rect x="40" y="262" width="460" height="142" rx="14" fill="none" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
-            <text x="52" y="282" font-size="11" font-weight="700" letter-spacing="0.4" fill="#0284c7">LAYER 2 — LEANIX-NATIVE AGENTS</text>
+            <text x="52" y="282" font-size="11" font-weight="700" letter-spacing="0.4" fill="#0284c7">LAYER 2: LEANIX-NATIVE AGENTS</text>
             <rect x="50.0" y="294" width="137.33333333333334" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
             <text x="118.66666666666667" y="321.0" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Intake / NLU</text>
             <rect x="201.33333333333334" y="294" width="137.33333333333334" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
@@ -1289,7 +1388,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
             <text x="421.33333333333337" y="373.0" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Provisioning</text>
             <line x1="270.0" y1="404" x2="270.0" y2="418" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sd-arrow)"/>
             <rect x="40" y="420" width="460" height="90" rx="14" fill="none" stroke="#c2410c" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
-            <text x="52" y="440" font-size="11" font-weight="700" letter-spacing="0.4" fill="#c2410c">LAYER 3 — INTEGRATION</text>
+            <text x="52" y="440" font-size="11" font-weight="700" letter-spacing="0.4" fill="#c2410c">LAYER 3: INTEGRATION</text>
             <rect x="50.0" y="450" width="210.0" height="48" rx="8" fill="#fff1e8" stroke="#c2410c" stroke-width="1"/>
             <text x="155.0" y="470.0" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle">LeanIX interfaces (deep)</text>
             <text x="155.0" y="488.0" font-size="10.8" fill="#c2410c" text-anchor="middle">GraphQL · LDIF · survey · MCP · SDK</text>
@@ -1299,7 +1398,7 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
             <line x1="155.0" y1="510" x2="155.0" y2="524" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sd-arrow)"/>
             <line x1="385.0" y1="510" x2="385.0" y2="524" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sd-arrow)"/>
             <rect x="40" y="526" width="460" height="90" rx="14" fill="none" stroke="#475569" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
-            <text x="52" y="546" font-size="11" font-weight="700" letter-spacing="0.4" fill="#475569">LAYER 4 — SYSTEMS OF RECORD</text>
+            <text x="52" y="546" font-size="11" font-weight="700" letter-spacing="0.4" fill="#475569">LAYER 4: SYSTEMS OF RECORD</text>
             <rect x="50.0" y="556" width="210.0" height="48" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
             <text x="155.0" y="576.0" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="middle">SAP LeanIX</text>
             <text x="155.0" y="594.0" font-size="10.8" fill="#475569" text-anchor="middle">Sole EA system of record</text>
@@ -1322,7 +1421,27 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
         </div>
       </div>
     </section>
-    <section class="note" style="margin-top:16px">Reference diagram for illustration — box placement mirrors the actual request path: intake surfaces hand off to the orchestration core, which calls the six LeanIX-native agents, which reach LeanIX and external systems through Layer 3, landing in the systems of record at Layer 4. Identity, audit, telemetry, evaluations and guardrails apply across every layer, not just one.</section>
+    <section class="note" style="margin-top:16px">Reference diagram for illustration, box placement mirrors the actual request path: intake surfaces hand off to the orchestration core, which calls the six LeanIX-native agents, which reach LeanIX and external systems through Layer 3, landing in the systems of record at Layer 4. Identity, audit, telemetry, evaluations and guardrails apply across every layer, not just one.</section>
+  </div>
+
+  <!-- ===== AGENT CONSOLE ===== -->
+  <div class="page" id="p-agentconsole">
+    <div class="eyebrow">Workspace <span style="color:var(--muted3)">/</span> <span style="color:var(--ink2)">Platform</span> <span style="color:var(--muted3)">/</span> <span style="color:var(--ink2)">Agent Console</span></div>
+    <h1>Agent Console</h1>
+    <p class="lede">The control tower for every agent in the roster, active and inactive. Start, pause or stop an agent, cap its token usage, set its cost consumption threshold, and watch today's run volume and error rate, all from one place.</p>
+    <section class="grid g4">
+      <div class="stat s-blue"><div class="k">Agents in roster</div><div class="v" id="ac-total">23</div><div class="n" id="ac-total-n">across 4 groups</div></div>
+      <div class="stat s-teal"><div class="k">Active</div><div class="v" id="ac-active">0</div><div class="n">running normally</div></div>
+      <div class="stat s-amber"><div class="k">Paused</div><div class="v" id="ac-paused">0</div><div class="n">held, resumable</div></div>
+      <div class="stat s-red"><div class="k">Stopped</div><div class="v" id="ac-stopped">0</div><div class="n">not accepting runs</div></div>
+    </section>
+    <section class="card" style="margin-top:18px">
+      <header><h2>Console controls</h2><span class="tag t-rule">demo, changes apply to this session only</span></header>
+      <div class="body">
+        <div class="note">Adjust an agent's status, per-agent monthly token cap, or cost consumption threshold. Pausing or stopping an agent here does not affect any run already suspended at an approval gate, only new runs picking that agent going forward.</div>
+      </div>
+    </section>
+    <section style="margin-top:18px" id="acGroups"></section>
   </div>
 
   </main>
@@ -1334,16 +1453,18 @@ body:has(#p-apprequest.on) main.content{padding:14px 18px 16px; max-width:none;}
 const PAGES=[
  ['SEP','Workspace',''],
  ['overview','Overview',''],['apprequest','Application Request',''],['patterns','Repeatable Agent Patterns','15'],
- ['SEP2','Agents & Approvals',''],
- ['agents','Agents','10'],['approvals','Approvals','4'],
+ ['SEP2','Agent Management',''],
+ ['agents','Agents','10'],['agentconsole','Agent Console','23'],['approvals','Architect Approvals','4'],
  ['SEP3','Cross-cutting',''],
  ['audit','Audit','0'],['telemetry','Telemetry',''],['evals','Evaluations','78%'],['guardrails','Guardrails','0'],['identity','Identity',''],
  ['SEP4','Platform',''],
  ['integrations','Integrations','12'],['solutiondesign','Solution Design','']];
-const NAV_ICONS={overview:'OV',apprequest:'AR',patterns:'RP',agents:'AG',approvals:'AP',audit:'AU',telemetry:'TL',evals:'EV',guardrails:'GR',identity:'ID',integrations:'IN',solutiondesign:'SD'};
+const NAV_ICONS={overview:'OV',apprequest:'AR',patterns:'RP',agents:'AG',approvals:'AP',audit:'AU',telemetry:'TL',evals:'EV',guardrails:'GR',identity:'ID',integrations:'IN',solutiondesign:'SD',agentconsole:'AC'};
 const nav=document.getElementById('nav');
 const toggleRow=document.createElement('div');toggleRow.className='nav-toggle-row';
-toggleRow.innerHTML=`<button class="nav-toggle" id="navToggleBtn" onclick="toggleNav()" title="Collapse sidebar">&#171;</button>`;
+const NAV_TOGGLE_ICON_EXPANDED=`<svg viewBox="0 0 16 16" width="13" height="13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const NAV_TOGGLE_ICON_COLLAPSED=`<svg viewBox="0 0 16 16" width="13" height="13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+toggleRow.innerHTML=`<button class="nav-toggle" id="navToggleBtn" onclick="toggleNav()" title="Collapse sidebar"><span class="nav-toggle-ic">${NAV_TOGGLE_ICON_EXPANDED}</span><span class="nav-toggle-label">Collapse</span></button>`;
 nav.appendChild(toggleRow);
 PAGES.forEach(([id,label,ct])=>{
   if(id.startsWith('SEP')){const h=document.createElement('h6');h.textContent=label;nav.appendChild(h);return;}
@@ -1354,8 +1475,10 @@ PAGES.forEach(([id,label,ct])=>{
 function toggleNav(){
   const collapsed=nav.classList.toggle('collapsed');
   document.querySelector('.shell').classList.toggle('nav-collapsed',collapsed);
-  document.getElementById('navToggleBtn').innerHTML=collapsed?'&#187;':'&#171;';
-  document.getElementById('navToggleBtn').title=collapsed?'Expand sidebar':'Collapse sidebar';
+  const btn=document.getElementById('navToggleBtn');
+  btn.querySelector('.nav-toggle-ic').innerHTML=collapsed?NAV_TOGGLE_ICON_COLLAPSED:NAV_TOGGLE_ICON_EXPANDED;
+  btn.querySelector('.nav-toggle-label').textContent=collapsed?'Expand':'Collapse';
+  btn.title=collapsed?'Expand sidebar':'Collapse sidebar';
 }
 function go(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
@@ -1372,34 +1495,34 @@ const AGENTS=[
  {group:'fw',n:'Intake / NLU',t:'auto',tl:'model',i:'free text',o:'structured attributes + certainty',d:'Output must be a valid fact sheet payload for the workspace\'s actual subtype and required-field set, discovered live from the meta model.'},
  {group:'fw',n:'LeanIX Inventory & Sync',t:'auto',tl:'model',i:'approved output + target fact sheet',o:'LeanIX write confirmation + audit reference',d:'Uses LeanIX native semantic search via MCP for retrieval, and performs the write-back for any use case whose output updates the LeanIX system of record.'},
  {group:'fw',n:'Confidence-Routing Survey',t:'auto',tl:'model',i:'missing-field set',o:'issued survey, parsed response',d:'Fires only below 0.60 confidence, on any use case. Collecting data beats guessing. Uses the native LeanIX survey API.'},
- {group:'fw',n:'Approval gate',t:'human',tl:'human',i:'draft proposal',o:'persisted work item → decision',d:'Not an agent — a subsystem spanning the surface, the run manager and LeanIX. Sets the quality seal on approval. Every use case pauses here at least once.'},
+ {group:'fw',n:'Approval gate',t:'human',tl:'human',i:'draft proposal',o:'persisted work item → decision',d:'Not an agent: a subsystem spanning the surface, the run manager and LeanIX. Sets the quality seal on approval. Every use case pauses here at least once.'},
  {group:'fw',n:'Provisioning',t:'rule',tl:'rule',i:'approved fact sheet',o:'ticket + reference written back',d:'Runs after the LeanIX commit, never before. A ticket without a recorded application is worse than neither. Only invoked for use cases that sync to LeanIX.'},
 
  /* -- Pattern 1: Cost & Financial Intelligence -- */
  {group:'p1',n:'Extraction',t:'auto',tl:'model',i:'license/contract files, CMDB exports, invoices',o:'structured license, contract & cost records',d:'Parses entitlement exports, contracts, and CMDB records into a normalized schema. Uses OCR/NLP where source data is unstructured. Shared by AI Data Normalization, Technology TCO & ROI Analysis, Licensing Optimization, Agentic Asset Classification and Application Rationalization & Decommissioning.'},
  {group:'p1',n:'Normalization',t:'rule',tl:'rule',i:'extracted entity records',o:'ontology-mapped, currency-normalized records',d:'Applies taxonomy/ontology mapping and currency & unit normalization, then runs a scheduled ETL with automated quality checks before handing off to cost modeling. Used by AI Data Normalization.'},
- {group:'p1',n:'Cost modeling',t:'auto',tl:'model',i:'license/cost records + infra utilization',o:'current spend & TCO per asset',d:'Correlates entitlement counts and cost records against infrastructure utilization to compute actual TCO — not list price alone. Shared by Technology TCO & ROI Analysis, Licensing Optimization, Agentic Asset Classification and Application Rationalization & Decommissioning.'},
+ {group:'p1',n:'Cost modeling',t:'auto',tl:'model',i:'license/cost records + infra utilization',o:'current spend & TCO per asset',d:'Correlates entitlement counts and cost records against infrastructure utilization to compute actual TCO, not list price alone. Shared by Technology TCO & ROI Analysis, Licensing Optimization, Agentic Asset Classification and Application Rationalization & Decommissioning.'},
  {group:'p1',n:'Scenario & Impact',t:'auto',tl:'model',i:'cost models + scenario parameters',o:'what-if scenarios, impact deltas, uncertainty bounds',d:'Generates comparative cost scenarios, estimates their 1-yr and 3-yr impact, and quantifies uncertainty for each. Used by Cost What-If Analysis.'},
  {group:'p1',n:'TEI Classification',t:'auto',tl:'model',i:'AI-relevant app attributes (throughput, sensitivity, automation opportunity)',o:'TEI dimension scores + priority recommendation',d:'Applies the specialized TEI rubric dimensions to assess applications for AI-agent suitability. Used by Agentic Asset Classification.'},
  {group:'p1',n:'Rationalization',t:'rule',tl:'graph',i:'inventory + cost + usage data',o:'TIME classification, redundancy flags, savings estimate',d:'Applies the TIME framework (Tolerate / Invest / Migrate / Eliminate) and identifies redundant or overlapping applications from the capability relation graph and cost fields. Shared by Licensing Optimization and Application Rationalization & Decommissioning.'},
  {group:'p1',n:'Reporting',t:'auto',tl:'model',i:'ranked candidates / models + cost impact',o:'report or dashboard ready for architect review',d:'Assembles the ranked output, rationale, and cost impact into a summary an architect can act on in one pass. Shared by Cost What-If Analysis, Technology TCO & ROI Analysis, Licensing Optimization, Agentic Asset Classification and Application Rationalization & Decommissioning.'},
 
  /* -- Pattern 2: Governance & Compliance Orchestration -- */
- {group:'p2',n:'Governance Intake',t:'auto',tl:'model',i:'free-text governance/review request',o:'structured request record',d:'Parses an intake request — an architecture review or a governance ask — into a structured record for evaluation. Used by Governance Approval Orchestration and Automated Solution Reviews.'},
+ {group:'p2',n:'Governance Intake',t:'auto',tl:'model',i:'free-text governance/review request',o:'structured request record',d:'Parses an intake request, an architecture review or a governance ask, into a structured record for evaluation. Used by Governance Approval Orchestration and Automated Solution Reviews.'},
  {group:'p2',n:'Standards Comparison',t:'rule',tl:'rule',i:'solution design or technology data + standards catalog',o:'gap list / non-compliant items',d:'Compares a solution design or the technology inventory against the approved standards catalog and flags gaps. Shared by Governance Approval Orchestration, Automated Solution Reviews and Technology Standards Compliance.'},
  {group:'p2',n:'Standards Survey',t:'auto',tl:'model',i:'ambiguous or missing inventory data',o:'issued survey, parsed owner response',d:'Issues clarifying surveys to technology or application owners when CMDB data is stale or ambiguous, and folds responses back into the assessment. Used by Technology Standards Compliance (this absorbs what was previously a standalone Architecture Survey Automation use case).'},
- {group:'p2',n:'Findings & Compliance Reporting',t:'auto',tl:'model',i:'gap list + survey responses',o:'findings report / compliance report',d:'Assembles findings, severity, and recommendations — or a compliance report — an architect can act on in one pass. Shared by Automated Solution Reviews and Technology Standards Compliance.'},
+ {group:'p2',n:'Findings & Compliance Reporting',t:'auto',tl:'model',i:'gap list + survey responses',o:'findings report / compliance report',d:'Assembles findings, severity, and recommendations, or a compliance report, an architect can act on in one pass. Shared by Automated Solution Reviews and Technology Standards Compliance.'},
  {group:'p2',n:'AI Risk & Lineage',t:'auto',tl:'model',i:'AI model/agent inventory, prompts, datasets, ownership',o:'risk classification + lineage trace + ownership gaps',d:'Inventories AI models and agents, classifies risk, and traces data lineage to flag ownership or lineage gaps. Used by AI Governance & Model Traceability.'},
- {group:'p2',n:'Approval Routing',t:'rule',tl:'rule',i:'recommendation + governance decision criteria',o:'routed decision, recorded outcome',d:'Routes the assembled recommendation to the correct approver and records the governance decision. Used by Governance Approval Orchestration — for this use case, the routed decision itself is the deliverable, so the run ends here.'},
+ {group:'p2',n:'Approval Routing',t:'rule',tl:'rule',i:'recommendation + governance decision criteria',o:'routed decision, recorded outcome',d:'Routes the assembled recommendation to the correct approver and records the governance decision. Used by Governance Approval Orchestration, for this use case, the routed decision itself is the deliverable, so the run ends here.'},
 
  /* -- Pattern 3: Continuous Portfolio Risk & Health Monitoring -- */
  {group:'p3',n:'Signal & KPI Analysis',t:'auto',tl:'model',i:'availability, incidents, cost, vulnerability & criticality signals',o:'scored applications, flagged hotspots',d:'Aggregates operational signals and scores applications for health/risk. Shared by Application Portfolio Health Monitoring and Autonomous Technology Rationalization.'},
  {group:'p3',n:'Dependency Mapping',t:'rule',tl:'graph',i:'CMDB relationships, network topology, vulnerability scans',o:'dependency graph, blast radius, business impact',d:'Traces application dependencies to calculate the blast radius and business impact of a given risk. Used by Cyber Impact & Dependency Analysis.'},
  {group:'p3',n:'Lifecycle & Obsolescence',t:'rule',tl:'rule',i:'technology inventory + vendor lifecycle data',o:'EOL / obsolescence flags',d:'Compares the technology inventory against vendor lifecycle databases to flag aging or unsupported technology. Used by Technology Obsolescence Management.'},
  {group:'p3',n:'Debt Scoring',t:'auto',tl:'model',i:'code-quality signals, incident data, lifecycle status',o:'technical debt score per application',d:'Scores each application\'s technical debt from code-quality signals, incident frequency, and lifecycle status. Used by Technical Debt Management.'},
- {group:'p3',n:'Recommendation',t:'auto',tl:'model',i:'scored signals, flags, or dependency data',o:'prioritized recommendations / roadmap',d:'Turns scored signals or flags from any Pattern 3 use case into a prioritized, architect-ready set of recommendations — the common closing step for every use case in this pattern.'}
+ {group:'p3',n:'Recommendation',t:'auto',tl:'model',i:'scored signals, flags, or dependency data',o:'prioritized recommendations / roadmap',d:'Turns scored signals or flags from any Pattern 3 use case into a prioritized, architect-ready set of recommendations, the common closing step for every use case in this pattern.'}
 ];
-const AGENT_GROUPS=[['fw','Framework Agents — used across every use case'],['p1','Pattern 1 — Cost & Financial Intelligence'],['p2','Pattern 2 — Governance & Compliance Orchestration'],['p3','Pattern 3 — Continuous Portfolio Risk & Health Monitoring']];
+const AGENT_GROUPS=[['fw','Framework Agents, used across every use case'],['p1','Pattern 1, Cost & Financial Intelligence'],['p2','Pattern 2, Governance & Compliance Orchestration'],['p3','Pattern 3, Continuous Portfolio Risk & Health Monitoring']];
 document.getElementById('agentGrid').innerHTML=AGENT_GROUPS.map(([gk,gl])=>{
   const items=AGENTS.filter(a=>a.group===gk);
   if(!items.length) return '';
@@ -1409,27 +1532,131 @@ document.getElementById('agentGrid').innerHTML=AGENT_GROUPS.map(([gk,gl])=>{
    <div class="desc">${a.d}</div></div>`).join('');
 }).join('');
 
+/* ==================== AGENT CONSOLE ==================== */
+/* One control-tower record per agent, keyed by name. Deterministic starter values
+   (seeded from the agent's index, not Math.random) so re-renders don't reshuffle
+   numbers underneath an architect who's mid-edit. Framework agents default to
+   running always-on; a handful of pattern agents start paused/stopped to show the
+   full range of controls in the demo. */
+const acSeedStopped=['Standards Survey','AI Risk & Lineage'];
+const acSeedPaused=['TEI Classification','Debt Scoring'];
+const AGENT_STATE={};
+AGENTS.forEach((a,i)=>{
+  const status = acSeedStopped.includes(a.n) ? 'stopped' : acSeedPaused.includes(a.n) ? 'paused' : 'active';
+  AGENT_STATE[a.n]={
+    status,
+    tokenLimit: a.t==='auto' ? [250000,400000,600000,750000,1000000][i%5] : 0,
+    tokenUsed: a.t==='auto' ? Math.round(([250000,400000,600000,750000,1000000][i%5]) * (0.18+((i*37)%54)/100)) : 0,
+    spendThreshold: a.t==='auto' ? [75,150,250,400,600][i%5] : 0,
+    runsToday: a.t==='human' ? 0 : (i*7+3)%38,
+    errorRate: a.t==='human' ? 0 : ((i*13)%9)/10,
+    avgLatency: a.t==='auto' ? 400+((i*211)%2200) : (a.t==='rule' ? 20+((i*31)%140) : 0)
+  };
+});
+let acSettingsOpen=null;
+function acCounts(){
+  const vals=Object.values(AGENT_STATE);
+  return {active:vals.filter(s=>s.status==='active').length, paused:vals.filter(s=>s.status==='paused').length, stopped:vals.filter(s=>s.status==='stopped').length};
+}
+function renderAgentConsole(){
+  const box=document.getElementById('acGroups'); if(!box) return;
+  box.innerHTML=AGENT_GROUPS.map(([gk,gl])=>{
+    const items=AGENTS.filter(a=>a.group===gk);
+    if(!items.length) return '';
+    const cards=items.map(a=>{
+      const st=AGENT_STATE[a.n];
+      const settingsOpen=acSettingsOpen===a.n;
+      const pct=st.tokenLimit ? Math.min(100,Math.round(st.tokenUsed/st.tokenLimit*100)) : 0;
+      const canControl=a.t!=='human';
+      const tokenRow = st.tokenLimit ? `
+        <div class="ac-token-row">
+          <div class="ac-token-label"><span>Token usage (this month)</span><b>${st.tokenUsed.toLocaleString()} / ${st.tokenLimit.toLocaleString()}</b></div>
+          <div class="bar"><i class="${pct>=90?'hot':'tl'}" style="width:${pct}%"></i></div>
+        </div>` : '';
+      const metrics = canControl ? `
+        <div class="ac-metrics">
+          <div class="ac-metric"><div class="mk">Runs today</div><div class="mv">${st.runsToday}</div></div>
+          <div class="ac-metric"><div class="mk">Avg latency</div><div class="mv">${a.t==='rule'?st.avgLatency+'ms':(st.avgLatency>=1000?(st.avgLatency/1000).toFixed(1)+'s':st.avgLatency+'ms')}</div></div>
+          <div class="ac-metric"><div class="mk">Error rate</div><div class="mv">${(st.errorRate*100).toFixed(1)}%</div></div>
+        </div>` : `<div class="note" style="margin-top:12px;font-size:11.5px">Human-in-the-loop step, not a controllable agent process. Shown here for roster completeness.</div>`;
+      const controls = canControl ? `
+        <div class="ac-controls">
+          <button type="button" class="ac-btn go" ${st.status==='active'?'disabled':''} onclick="setAgentStatus('${escapeHtml(a.n)}','active')">▶ Start</button>
+          <button type="button" class="ac-btn pause" ${st.status!=='active'?'disabled':''} onclick="setAgentStatus('${escapeHtml(a.n)}','paused')">⏸ Pause</button>
+          <button type="button" class="ac-btn stop" ${st.status==='stopped'?'disabled':''} onclick="setAgentStatus('${escapeHtml(a.n)}','stopped')">⏹ Stop</button>
+          <button type="button" class="ac-btn cfg" onclick="toggleAgentSettings('${escapeHtml(a.n)}')">${settingsOpen?'Close':'⚙ Settings'}</button>
+        </div>
+        <div class="ac-settings${settingsOpen?' open':''}">
+          <div class="ac-field"><label>Monthly token cap</label><input type="number" min="0" step="10000" id="tl-${escapeHtml(a.n)}" value="${st.tokenLimit}"></div>
+          <div class="ac-field"><label>Cost consumption threshold (USD/mo)</label><input type="number" min="0" step="5" id="th-${escapeHtml(a.n)}" value="${st.spendThreshold}"></div>
+          <div class="ac-settings-actions">
+            <button type="button" class="ac-btn go ac-save" onclick="saveAgentSettings('${escapeHtml(a.n)}')">Save changes</button>
+            <button type="button" class="ac-btn" onclick="cancelAgentSettings('${escapeHtml(a.n)}')">Cancel</button>
+          </div>
+        </div>` : '';
+      return `<div class="ac-card st-${st.status}"><div class="ac-card-body">
+        <div class="ac-top">
+          <div><div class="ac-name">${escapeHtml(a.n)}</div><div class="ac-meta">${a.tl} · in: ${escapeHtml(a.i).slice(0,42)}${a.i.length>42?'…':''}</div></div>
+          <span class="ac-status-pill st-${st.status}">${st.status}</span>
+        </div>
+        ${metrics}
+        ${tokenRow}
+        ${controls}
+      </div></div>`;
+    }).join('');
+    return `<div class="ac-group"><div class="ac-group-head">${gl}<span class="rp-count">${items.length} agent${items.length===1?'':'s'}</span></div><div class="ac-grid">${cards}</div></div>`;
+  }).join('');
+  const c=acCounts();
+  document.getElementById('ac-active').textContent=c.active;
+  document.getElementById('ac-paused').textContent=c.paused;
+  document.getElementById('ac-stopped').textContent=c.stopped;
+  document.getElementById('ac-total').textContent=AGENTS.length;
+  document.getElementById('ac-total-n').textContent='across '+AGENT_GROUPS.filter(([gk])=>AGENTS.some(a=>a.group===gk)).length+' groups';
+}
+function setAgentStatus(name,status){
+  if(!AGENT_STATE[name]) return;
+  AGENT_STATE[name].status=status;
+  renderAgentConsole();
+}
+function toggleAgentSettings(name){
+  acSettingsOpen = acSettingsOpen===name ? null : name;
+  renderAgentConsole();
+}
+function saveAgentSettings(name){
+  const st=AGENT_STATE[name]; if(!st) return;
+  const tlEl=document.getElementById('tl-'+name), thEl=document.getElementById('th-'+name);
+  if(tlEl) st.tokenLimit=Math.max(0,parseInt(tlEl.value,10)||0);
+  if(thEl) st.spendThreshold=Math.max(0,parseFloat(thEl.value)||0);
+  acSettingsOpen=null;
+  renderAgentConsole();
+}
+function cancelAgentSettings(name){
+  acSettingsOpen=null;
+  renderAgentConsole();
+}
+renderAgentConsole();
+
 /* ==================== TELEMETRY ==================== */
 document.getElementById('rlGrid').innerHTML=[
  ['LX-1 GraphQL',68],['LX-2 Integration API',12],['LX-3 Survey API',4],
  ['LX-5 MCP server',41],['SN-1 ServiceNow',22],['EX-2 Identity provider',87]
 ].map(([n,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>${n}</span><span class="mono dim">${v}%</span></div><div class="bar"><i class="${v>80?'hot':'tl'}" style="width:${v}%"></i></div></div>`).join('');
 document.getElementById('evGrid').innerHTML=[
- ['Intake / NLU — attribute extraction',91],['Inventory — candidate recall',88],
- ['Rationalization — overlap verdict',78],['Rationalization — fit scores',74],['Survey — field completion',95]
+ ['Intake / NLU, attribute extraction',91],['Inventory, candidate recall',88],
+ ['Rationalization, overlap verdict',78],['Rationalization, fit scores',74],['Survey, field completion',95]
 ].map(([n,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>${n}</span><span class="mono dim">${v}%</span></div><div class="bar"><i class="${v<75?'hot':'tl'}" style="width:${v}%"></i></div></div>`).join('');
 
 /* ==================== INTEGRATIONS ==================== */
 document.getElementById('lxTbl').innerHTML='<tr><th>Ref</th><th>Interface</th><th>Purpose</th><th>Failure mode</th><th></th></tr>'+[
- ['LX-1','GraphQL API','Fact sheet read/write, fit scores, quality seal','Partial mutation — compensation required','ok'],
- ['LX-2','Integration API','Bulk sync of cost and CMDB data','Silent misconfiguration — validate first','ok'],
- ['LX-3','Survey API','Collecting missing fields from owners','Owner never answers — timeout + escalate','ok'],
- ['LX-4','Webhooks','Run resume on survey completion','Delivery not guaranteed — sweep as backstop','ok'],
+ ['LX-1','GraphQL API','Fact sheet read/write, fit scores, quality seal','Partial mutation, compensation required','ok'],
+ ['LX-2','Integration API','Bulk sync of cost and CMDB data','Silent misconfiguration, validate first','ok'],
+ ['LX-3','Survey API','Collecting missing fields from owners','Owner never answers, timeout + escalate','ok'],
+ ['LX-4','Webhooks','Run resume on survey completion','Delivery not guaranteed, sweep as backstop','ok'],
  ['LX-5','MCP server','Semantic search as agent tools','Stateless; not a write path','verify'],
  ['LX-6','Reporting SDK','Embedded review surface in LeanIX','SDK version coupled to workspace','verify']
 ].map(r=>`<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="dim" style="font-size:12px">${r[3]}</td><td><span class="tag ${r[4]==='ok'?'t-ok':'t-wait'}">${r[4]}</span></td></tr>`).join('');
 document.getElementById('exTbl').innerHTML='<tr><th>Ref</th><th>System</th><th>Carries</th><th>Access</th></tr>'+[
- ['SN-1','ServiceNow — fulfilment','Provisioning tickets','simulated'],
+ ['SN-1','ServiceNow, fulfilment','Provisioning tickets','simulated'],
  ['SN-2','ServiceNow CMDB','Cross-validation','granted'],
  ['EX-1','SAM platform','Entitlements, contracts, renewals','granted'],
  ['EX-2','Identity provider','Active user counts','granted'],
@@ -1448,7 +1675,7 @@ function record(s,runLabel){
   calls+=Math.floor(Math.random()*4)+1;
   const tc=document.getElementById('t-calls');if(tc)tc.textContent=calls.toLocaleString();
   if(s.k==='model'){const c=document.getElementById('t-cost');if(c)c.textContent='$'+(parseFloat(c.textContent.slice(1))+.04).toFixed(2);}
-  if(s.t.includes('Personal data'))addGuard('pii','Personal data in scope','PII detected — privacy task attached.');
+  if(s.t.includes('Personal data'))addGuard('pii','Personal data in scope','PII detected, privacy task attached.');
   if(s.t.includes('Survey resp'))addGuard('inj','Instruction text quarantined','Survey answer contained instruction-like content. Treated as data.');
   if(s.t.includes('Survey issued'))addGuard('conf','Confidence routing','Score below 0.60. Survey issued instead of guessing.');
   if(s.t.includes('Committed'))addGuard('scope','Write scope checked','Mutation confined to approved types and fields.');
@@ -1484,10 +1711,10 @@ function labelFor(k){return{model:'model',rule:'rule',wait:'suspended',human:'hu
 
 /* ==================== APPROVALS ==================== */
 let queue=[
- {id:'wi-4471',app:'Cost What-If Analysis',cap:'Scenario Analysis',verd:'Draft ready — Dashboard updates for Q3 TCO/TEI scenario',conf:.88,sla:'2 days left',late:false,arLinked:false},
- {id:'wi-4468',app:'Technology Standards Compliance',cap:'Governance',verd:'Draft ready — Compliance report with 8 clarifying surveys issued to owners',conf:.85,sla:'1 day left',late:false,arLinked:false},
- {id:'wi-4462',app:'Automated Solution Reviews',cap:'Governance',verd:'Draft ready — Review report for payments solution',conf:.86,sla:'overdue',late:true,arLinked:false},
- {id:'wi-4479',app:'Licensing Optimization',cap:'Cost & Financial Intelligence',verd:'Draft ready — 14 license conversion/right-size candidates, est. $186K annualized savings',conf:.87,sla:'2 days left',late:false,arLinked:false}];
+ {id:'wi-4471',app:'Cost What-If Analysis',cap:'Scenario Analysis',verd:'Draft ready, Dashboard updates for Q3 TCO/TEI scenario',conf:.88,sla:'2 days left',late:false,arLinked:false},
+ {id:'wi-4468',app:'Technology Standards Compliance',cap:'Governance',verd:'Draft ready, Compliance report with 8 clarifying surveys issued to owners',conf:.85,sla:'1 day left',late:false,arLinked:false},
+ {id:'wi-4462',app:'Automated Solution Reviews',cap:'Governance',verd:'Draft ready, Review report for payments solution',conf:.86,sla:'overdue',late:true,arLinked:false},
+ {id:'wi-4479',app:'Licensing Optimization',cap:'Cost & Financial Intelligence',verd:'Draft ready, 14 license conversion/right-size candidates, est. $186K annualized savings',conf:.87,sla:'2 days left',late:false,arLinked:false}];
 function drawQueue(){
   document.getElementById('queueTbl').innerHTML='<tr><th>Item</th><th>Application</th><th>Proposal</th><th>Conf</th><th>SLA</th><th></th></tr>'+
    (queue.length?queue.map(q=>`<tr><td class="mono">${q.id}</td><td><b>${q.app}</b><div class="dim" style="font-size:11px">${q.cap}</div></td>
@@ -1545,7 +1772,7 @@ function decide(id,action){
       : q.gateType==='output' ? 'Output delivery declined. Nothing further written for this run.'
       : 'Nothing written to LeanIX. Rejection reason captured as training signal.';
   }
-  document.getElementById('apDetail').innerHTML=`<div class="card"><div class="body"><b>${q.app} — ${action}.</b>
+  document.getElementById('apDetail').innerHTML=`<div class="card"><div class="body"><b>${q.app}: ${action}.</b>
    <p class="dim" style="font-size:13px;margin-top:4px">${resultMsg}${q.arLinked?' The linked Application Request chat has been updated.':''}</p></div></div>`;
   if(!q.arLinked) return;
   const liveMatch = q.id===arState.queueId && q.convId===arState.convId;
@@ -1564,24 +1791,24 @@ function decide(id,action){
 
 /* ==================== APPLICATION REQUEST: use-case data (from the EA use-case table) ==================== */
 /* Each scenario:
-   syncsToLeanIX  — true if this use case's output updates the LeanIX system of record
+   syncsToLeanIX , true if this use case's output updates the LeanIX system of record
                     (Inventory tab + ServiceNow follow-up ticket). Use this for use cases
                     that update data/a file/a record in LeanIX.
-   singleGate     — true only for use cases with no second gate at all: the first
+   singleGate    , true only for use cases with no second gate at all: the first
                     architect decision IS the deliverable (Governance Approval Orchestration).
-   output         — null, or {label, badge, stats[], columns[], rows[], note} rendered in the
+   output        , null, or {label, badge, stats[], columns[], rows[], note} rendered in the
                     generic Output tab for use cases that produce a report/dashboard rather
                     than a LeanIX write. See revealOutput().
-   syncNote       — optional one-line detail shown in the Inventory sync banner for
+   syncNote      , optional one-line detail shown in the Inventory sync banner for
                     sync-only use cases (no custom Output tab). */
 const SCENARIOS=[
 
- /* ============ PATTERN 1 — Cost & Financial Intelligence ============ */
+ /* ============ PATTERN 1, Cost & Financial Intelligence ============ */
  {key:'datanorm',pattern:1,name:'AI Data Normalization',discipline:'Cost & Financial Intelligence',role:'Normalization Agent',
   req:'Can you pull together and normalize all our license, cost, and usage data so it\'s clean enough to model TCO and TEI on?',
   workflowSteps:['OCR/NLP extraction','Entity extraction','Taxonomy & ontology mapping','Currency & rate normalization','Scheduled ETL with quality checks','Hand-off to TCO/TEI modeling'],
   outputs:'Normalized cost & asset repository',dataRequired:'Usage data, currencies, units, timeframes, costs, capability models, asset information (hardware, software, business apps)',conf:.90,
-  syncsToLeanIX:true,syncNote:'86 fact sheets normalized — costs, currencies, and units standardized across the workspace.',output:null},
+  syncsToLeanIX:true,syncNote:'86 fact sheets normalized, costs, currencies, and units standardized across the workspace.',output:null},
 
  {key:'costwhatif',pattern:1,name:'Cost What-If Analysis',discipline:'Scenario Analysis',role:'Business Architect Agent',
   req:'Can we get an AI-driven what-if cost scenario for TCO and TEI modeling across the portfolio?',
@@ -1598,7 +1825,7 @@ const SCENARIOS=[
     ['Full on-prem to cloud migration','Infra modernization','+$480K','-$1.10M','Medium'],
     ['Vendor consolidation (ERP)','Contract renegotiation','-$60K','-$340K','Medium'],
     ['Status quo (no action)','Baseline','$0','+$1.95M','High']],
-   note:'Auto-generated executive summary attached to each scenario — architect can compare side-by-side before recommending a path forward.'}},
+   note:'Auto-generated executive summary attached to each scenario, architect can compare side-by-side before recommending a path forward.'}},
 
  {key:'tcoroi',pattern:1,name:'Technology TCO & ROI Analysis',discipline:'Cost & Financial Intelligence',role:'Cost Intelligence Agent',
   req:'Can you calculate the total cost of ownership and ROI for our technology portfolio?',
@@ -1614,13 +1841,13 @@ const SCENARIOS=[
     ['Legacy Reporting Suite','$180K','$95K','$310K','$585K','Negative'],
     ['Regional CRM (EMEA)','$95K','$60K','$140K','$295K','Neutral'],
     ['Batch Settlement Engine','$340K','$120K','$210K','$670K','Positive']],
-   note:'ROI signal flags apps where run cost exceeds business value contribution — feeds Application Rationalization & Decommissioning\'s candidate list.'}},
+   note:'ROI signal flags apps where run cost exceeds business value contribution, feeds Application Rationalization & Decommissioning\'s candidate list.'}},
 
  {key:'licenseopt',pattern:1,name:'Licensing Optimization',discipline:'Cost & Financial Intelligence',role:'Cost Intelligence Agent',
   req:'Can we get an AI-driven analysis of our software license spend to identify waste and recommend cost-saving actions?',
   workflowSteps:['Extraction','Cost modeling','Rationalize','Reporting'],
   outputs:'Savings opportunities report',dataRequired:'License/entitlement data (SAM tool), infrastructure utilization metrics (monitoring tool), CMDB/ITSM ownership records, contract terms',conf:.87,
-  syncsToLeanIX:true,output:null /* keeps its existing dedicated Savings tab — see revealSavings() */},
+  syncsToLeanIX:true,output:null /* keeps its existing dedicated Savings tab, see revealSavings() */},
 
  {key:'assetclass',pattern:1,name:'Agentic Asset Classification',discipline:'AI Asset Intelligence',role:'TEI Classification Agent',
   req:'Can you assess our applications against the TEI dimensions to see which ones are good candidates for AI agents?',
@@ -1644,12 +1871,12 @@ const SCENARIOS=[
   outputs:'Rationalization recommendations',dataRequired:'Application inventory, usage metrics, costs, lifecycle data, business criticality, technical debt scores',conf:.86,
   syncsToLeanIX:true,syncNote:'7 applications flagged for decommission; lifecycle fields updated to Plan (proposed retirement).',output:null},
 
- /* ============ PATTERN 2 — Governance & Compliance Orchestration ============ */
+ /* ============ PATTERN 2, Governance & Compliance Orchestration ============ */
  {key:'govapproval',pattern:2,name:'Governance Approval Orchestration',discipline:'Governance',role:'Governance Agent',
   req:'Can you route this architecture request through governance review and get it approved?',
   workflowSteps:['Intake request','Evaluate against standards','Generate recommendations','Route approvals'],
   outputs:'Governance decision',dataRequired:'Architecture standards, project intake forms, risk criteria, policies',conf:.88,
-  syncsToLeanIX:false,singleGate:true,output:null /* the routed decision itself is the deliverable — run ends at the approval gate, no second gate */},
+  syncsToLeanIX:false,singleGate:true,output:null /* the routed decision itself is the deliverable, run ends at the approval gate, no second gate */},
 
  {key:'solutionreview',pattern:2,name:'Automated Solution Reviews',discipline:'Governance',role:'Governance Agent',
   req:'Perform an automated first-pass architecture review of our new payments solution against standards.',
@@ -1678,10 +1905,10 @@ const SCENARIOS=[
    rows:[
     ['Redis 5.0 (unsupported)','Approved Data Store Standard v3','Non-compliant','Survey sent'],
     ['Node.js 14','Approved Runtime Standard v5','Non-compliant','Survey sent'],
-    ['Custom REST framework (unlisted)','API Standard v2','Unknown — needs survey','Awaiting response'],
+    ['Custom REST framework (unlisted)','API Standard v2','Unknown, needs survey','Awaiting response'],
     ['PostgreSQL 15','Approved Data Store Standard v3','Compliant','N/A'],
     ['Kafka 3.2','Approved Messaging Standard v1','Compliant','N/A']],
-   note:'8 owners surveyed to confirm actual runtime versions where CMDB data was stale or ambiguous — this use case now folds in what was previously a separate Architecture Survey Automation use case.'}},
+   note:'8 owners surveyed to confirm actual runtime versions where CMDB data was stale or ambiguous, this use case now folds in what was previously a separate Architecture Survey Automation use case.'}},
 
  {key:'aigovernance',pattern:2,name:'AI Governance & Model Traceability',discipline:'AI Governance',role:'AI Governance Agent',
   req:'Can you inventory our AI models and agents and assess their governance risk?',
@@ -1699,7 +1926,7 @@ const SCENARIOS=[
     ['Internal Chatbot (legacy)','Unowned','Low','Gap detected','Needs review']],
    note:'4 models flagged with no assigned owner; lineage gaps traced back to a decommissioned data pipeline.'}},
 
- /* ============ PATTERN 3 — Continuous Portfolio Risk & Health Monitoring ============ */
+ /* ============ PATTERN 3, Continuous Portfolio Risk & Health Monitoring ============ */
  {key:'healthmon',pattern:3,name:'Application Portfolio Health Monitoring',discipline:'Portfolio Risk & Health',role:'Portfolio Health Agent',
   req:'Can you monitor the health of our application portfolio and flag anything at risk?',
   workflowSteps:['Analyze KPIs','Score applications','Identify hotspots'],
@@ -1717,7 +1944,7 @@ const SCENARIOS=[
    note:'Hotspot detection flagged Legacy Order Router and Batch Reconciliation Job for immediate architect review.'}},
 
  {key:'cyberimpact',pattern:3,name:'Cyber Impact & Dependency Analysis',discipline:'Cyber Risk',role:'Cyber Risk Agent',
-  req:'A new vulnerability just dropped — can you trace what it actually touches and how bad the impact is?',
+  req:'A new vulnerability just dropped, can you trace what it actually touches and how bad the impact is?',
   workflowSteps:['Trace dependencies','Calculate business impact','Recommend actions'],
   outputs:'Impact analysis & risk heatmap',dataRequired:'CMDB, application dependencies, vulnerability scans, network topology',conf:.82,
   syncsToLeanIX:false,
@@ -1751,7 +1978,7 @@ const SCENARIOS=[
     ['Claims Intake Portal','64','No automated test coverage','6','Add test harness'],
     ['Batch Reconciliation Job','58','Manual deployment process','9','Automate CI/CD'],
     ['Regional CRM (EMEA)','39','Deprecated third-party SDK','3','Schedule SDK upgrade'],
-    ['Customer Data Hub','22','Minor — code style only','1','Low priority']],
+    ['Customer Data Hub','22','Minor, code style only','1','Low priority']],
    note:'Debt score blends code-quality signals, incident frequency, and lifecycle status per application.'}},
 
  {key:'autonomousrat',pattern:3,name:'Autonomous Technology Rationalization',discipline:'Portfolio Risk & Health',role:'Continuous Rationalization Agent',
@@ -1761,6 +1988,14 @@ const SCENARIOS=[
   syncsToLeanIX:true,syncNote:'5 redundant technology instances flagged for consolidation; lifecycle fields updated.',output:null}
 ];
 
+/* Estimated per-run cost for an agent/agent family: a blended compute rate per
+   pipeline step plus a small fixed platform overhead. This is a demo-level estimate
+   (see Telemetry for the real per-step token/cost breakdown on Licensing Optimization),
+   good enough to show the architect a real number to weigh before approving the run. */
+function estimateAgentCost(sc){
+  const perStepRate=1.75, overhead=0.75;
+  return (sc.workflowSteps.length*perStepRate+overhead).toFixed(2);
+}
 function buildAppSteps(sc){
   const s=[
    {t:'Request received',l:'L0 · Fluid EA Agents Chat',k:'auto',r:`actor: requester\nchannel: fluid-ea-agents-chat\npayload: "${sc.req}"`},
@@ -1772,13 +2007,17 @@ function buildAppSteps(sc){
       r:`agent: ${sc.role}\ninput: ${i===0?sc.dataRequired:'output of "'+sc.workflowSteps[i-1]+'"'}\nconfidence: ${sc.conf}`});
   });
   s.push({t:'Draft assembled',l:'L2 · '+sc.role,k:'model',r:`output: ${sc.outputs}\nconfidence: ${sc.conf}`});
+  const estCost=estimateAgentCost(sc);
+  s.push({t:'Cost estimated',l:'L1 · Cost Estimator',k:'rule',
+    r:`agent family: ${sc.role}\nestimated cost: $${estCost} (per run, if executed)\nbasis: ${sc.workflowSteps.length} pipeline step(s) × blended compute rate + platform overhead`,
+    costStep:true,estCost});
   s.push({t:'Queued for approval',l:'L1 · Approval gate',k:'wait',r:'assignee: g.murphy@ea (Responsible role)\nSLA: 2 business days\nrun state written',seal:true,gate:'approval'});
   return s;
 }
 function buildPostApprovalSteps(sc){
   if(sc.singleGate){
     return [
-     {t:'Architect approved',l:'L0 · in-LeanIX',k:'human',r:'reviewer: g.murphy@ea\naction: approved\ncomment: "Agree — proceed"'},
+     {t:'Architect approved',l:'L0 · in-LeanIX',k:'human',r:'reviewer: g.murphy@ea\naction: approved\ncomment: "Agree, proceed"'},
      {t:'Governance decision recorded',l:'L1 · Run manager',k:'rule',r:'state: COMMITTED\ndecision: routed and recorded\ndecision records: immutable',stamp:true}
     ];
   }
@@ -1786,7 +2025,7 @@ function buildPostApprovalSteps(sc){
   const gateVerb = sc.syncsToLeanIX ? 'sync output to LeanIX + open provisioning ticket' : ('release '+sc.outputs.toLowerCase()+' to the requester');
   const queuedTitle = sc.syncsToLeanIX ? 'Queued for LeanIX sync' : 'Queued for output delivery';
   return [
-   {t:'Architect approved',l:'L0 · in-LeanIX',k:'human',r:'reviewer: g.murphy@ea\naction: approved\ncomment: "Agree — proceed"'},
+   {t:'Architect approved',l:'L0 · in-LeanIX',k:'human',r:'reviewer: g.murphy@ea\naction: approved\ncomment: "Agree, proceed"'},
    {t:'Output validated',l:'L1 / L3',k:'rule',r:'schema check passed\nsafe to persist'},
    {t:sc.outputs+' committed',l:sc.syncsToLeanIX?'L3 · LX-1':'L2 · '+sc.role,k:'auto',r:`output: ${sc.outputs}\nwritten as g.murphy@ea (on-behalf-of)`},
    {t:queuedTitle,l:'L1 · Approval gate',k:'wait',r:'assignee: g.murphy@ea (Responsible role)\naction: '+gateVerb+'\nrun state written',seal:true,gate:gateType},
@@ -1794,15 +2033,15 @@ function buildPostApprovalSteps(sc){
   ];
 }
 function buildRejectedSteps(){
-  return [{t:'Rejected — nothing written',l:'L1 · Approval gate',k:'human',r:'state: CLOSED\nrejection reason captured',rej:true}];
+  return [{t:'Rejected, nothing written',l:'L1 · Approval gate',k:'human',r:'state: CLOSED\nrejection reason captured',rej:true}];
 }
 function buildSyncRejectedStep(){
-  return [{t:'Sync declined — nothing further written',l:'L1 · Approval gate',k:'human',r:'state: CLOSED\ncore output remains committed; sync declined',rej:true}];
+  return [{t:'Sync declined, nothing further written',l:'L1 · Approval gate',k:'human',r:'state: CLOSED\ncore output remains committed; sync declined',rej:true}];
 }
 
 /* ==================== LIVE WORKFLOW: generated 1:1 from the run trace ====================
    Node i in the SVG always corresponds to arState.steps[i], so the workflow and the
-   trace panel advance in lockstep — no separate path data to keep in sync by hand. */
+   trace panel advance in lockstep, no separate path data to keep in sync by hand. */
 function escapeHtml(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function wrapLabel(text,maxChars){
   const words=String(text).split(' '); const lines=[]; let cur='';
@@ -1924,28 +2163,28 @@ function revealInventory(sc){
   document.getElementById('syncBanner').innerHTML=`<b>✓ System of record refreshed.</b> <b>${sc.outputs}</b> synced to LeanIX with a full audit trail linking the AI draft and the architect's approval.${sc.syncNote?' <span class="dim">'+sc.syncNote+'</span>':''}`;
   document.getElementById('invCard').style.display='block';
   document.getElementById('invCard').scrollIntoView({behavior:'smooth',block:'nearest'});
-  addBotMsg(`✓ LeanIX inventory refreshed — <b>${sc.outputs}</b> synced with the full audit trail linking this draft to the architect's approval.${sc.syncNote?' '+sc.syncNote:''}`,300);
+  addBotMsg(`✓ LeanIX inventory refreshed, <b>${sc.outputs}</b> synced with the full audit trail linking this draft to the architect's approval.${sc.syncNote?' '+sc.syncNote:''}`,300);
 }
 const licenseCandidates=[
  {app:'DB-SRV-014',model:'BYOL, Enterprise Edition',util:'11% avg CPU',action:'Convert to PAYG',savings:'$14,200'},
  {app:'DB-SRV-027',model:'BYOL, Enterprise Edition',util:'9% avg CPU',action:'Convert to PAYG',savings:'$13,800'},
  {app:'APP-SRV-102',model:'Standard Edition, 8 cores',util:'22% avg CPU',action:'Right-size to 4 cores',savings:'$6,400'},
  {app:'DB-SRV-041',model:'BYOL, Enterprise Edition',util:'4% avg CPU, retired flag',action:'Reclaim license',savings:'$15,900'},
- {app:'+10 more candidates',model:'—',util:'—',action:'—',savings:'—'},
+ {app:'+10 more candidates',model:'N/A',util:'N/A',action:'N/A',savings:'N/A'},
 ];
 function revealSavings(sc){
   document.getElementById('savBody').innerHTML=licenseCandidates.map(c=>
    `<tr><td><b>${c.app}</b></td><td>${c.model}</td><td>${c.util}</td><td>${c.action}</td><td><b>${c.savings}</b></td></tr>`
   ).join('')+'<tr><td colspan="4" style="text-align:right"><b>Total identified</b></td><td><b>~$186,000/yr</b></td></tr>';
   document.getElementById('savCount').textContent='14 candidates';
-  document.getElementById('savBanner').innerHTML=`<b>✓ Analysis complete.</b> <b>${sc.outputs}</b> assembled from license, contract, and utilization data — ready for architect action.`;
+  document.getElementById('savBanner').innerHTML=`<b>✓ Analysis complete.</b> <b>${sc.outputs}</b> assembled from license, contract, and utilization data, ready for architect action.`;
   document.getElementById('savingsCard').style.display='block';
   document.getElementById('savingsCard').scrollIntoView({behavior:'smooth',block:'nearest'});
-  addBotMsg(`✓ Savings opportunities assembled — <b>14 candidates</b>, est. <b>$186K</b> in annualized savings. See the <b>Savings</b> tab for the full breakdown.`,300);
+  addBotMsg(`✓ Savings opportunities assembled, <b>14 candidates</b>, est. <b>$186K</b> in annualized savings. See the <b>Savings</b> tab for the full breakdown.`,300);
 }
 function revealOutput(sc){
   const o=sc.output; if(!o) return;
-  document.getElementById('outTitle').textContent=sc.name+' — '+o.label;
+  document.getElementById('outTitle').textContent=sc.name+': '+o.label;
   document.getElementById('outBadge').textContent=o.badge||'sample run output';
   document.getElementById('outCount').textContent=o.rows.length+(o.rows.length===1?' row':' rows');
   document.getElementById('outStats').innerHTML=(o.stats||[]).map(s=>
@@ -1953,7 +2192,7 @@ function revealOutput(sc){
   document.getElementById('outHead').innerHTML=o.columns.map(c=>`<th>${escapeHtml(c)}</th>`).join('');
   document.getElementById('outBody').innerHTML=o.rows.map(r=>'<tr>'+r.map((cell,i)=>i===0?`<td><b>${escapeHtml(cell)}</b></td>`:`<td>${escapeHtml(cell)}</td>`).join('')+'</tr>').join('');
   document.getElementById('outNote').textContent=o.note||'Sample/illustrative data for demonstration purposes only.';
-  document.getElementById('outBanner').innerHTML=`<b>✓ Analysis complete.</b> <b>${escapeHtml(o.label)}</b> assembled from ${escapeHtml(sc.dataRequired.split(',')[0].toLowerCase())} and related sources — ready for architect review.`;
+  document.getElementById('outBanner').innerHTML=`<b>✓ Analysis complete.</b> <b>${escapeHtml(o.label)}</b> assembled from ${escapeHtml(sc.dataRequired.split(',')[0].toLowerCase())} and related sources, ready for architect review.`;
   document.getElementById('outputCard').style.display='block';
   document.getElementById('outputCard').scrollIntoView({behavior:'smooth',block:'nearest'});
   addBotMsg(`✓ <b>${escapeHtml(o.label)}</b> assembled. See the <b>Output</b> tab for the full breakdown.`,300);
@@ -1984,7 +2223,7 @@ function revealServiceNow(sc){
       const sb=document.getElementById('snBanner');
       sb.innerHTML=`<b>✓ Follow-up complete.</b> Ticket <b>${ticketNum}</b> resolved in (simulated) ServiceNow, with the reference written back to the run's audit record.`;
       sb.style.display='block';
-      setAppStep(6);
+      setAppStep(7);
       setRunMeta(arState.runId+' · complete');
       addBotMsg(`✓ Follow-up ticket <b>${ticketNum}</b> resolved in (simulated) ServiceNow. This request is fully complete.`,200);
       return;
@@ -2005,32 +2244,32 @@ function isBusy(){ return arState.running || ['awaiting-approval','awaiting-sync
 function setRunMeta(text){ arState.runMetaText=text; const el=document.getElementById('arRunMeta'); if(el) el.textContent=text; }
 
 function configureBanner(sc){
-  const step4=document.getElementById('step4'), step5=document.getElementById('step5'), conn4=document.getElementById('conn4');
+  const step5=document.getElementById('step5'), step6=document.getElementById('step6'), conn5=document.getElementById('conn5');
   if(!sc || sc.singleGate){
-    step4.style.display='none'; conn4.style.display='none'; step5.style.display='none';
+    step5.style.display='none'; conn5.style.display='none'; step6.style.display='none';
     return;
   }
   if(sc.syncsToLeanIX){
-    step4.style.display=''; conn4.style.display=''; step5.style.display='';
-    step4.querySelector('span:last-child').textContent='Synced to LeanIX';
-    step4.title='After a second architect sign-off, the output and its audit trail are synced to the LeanIX inventory.';
-    step5.querySelector('span:last-child').textContent='ServiceNow Provisioning';
-    step5.title='A simulated ServiceNow ticket tracks the follow-up task through to resolution.';
+    step5.style.display=''; conn5.style.display=''; step6.style.display='';
+    step5.querySelector('span:last-child').textContent='Synced to LeanIX';
+    step5.title='After a second architect sign-off, the output and its audit trail are synced to the LeanIX inventory.';
+    step6.querySelector('span:last-child').textContent='ServiceNow Provisioning';
+    step6.title='A simulated ServiceNow ticket tracks the follow-up task through to resolution.';
   } else {
-    step4.style.display=''; conn4.style.display=''; step5.style.display='none';
-    step4.querySelector('span:last-child').textContent='Output Delivered';
-    step4.title='After a second architect sign-off, the finished output is generated and delivered to the requester.';
+    step5.style.display=''; conn5.style.display='none'; step6.style.display='none';
+    step5.querySelector('span:last-child').textContent='Output Delivered';
+    step5.title='After a second architect sign-off, the finished output is generated and delivered to the requester.';
   }
 }
 function setAppStep(n,rejected){
   arState.stepN=n; arState.stepRejected=!!rejected;
-  for(let i=1;i<=5;i++){
+  for(let i=1;i<=6;i++){
     const el=document.getElementById('step'+i);
     el.classList.toggle('active', i===n && !rejected);
     el.classList.toggle('done', i<n);
     el.classList.toggle('rej', rejected && i===n);
   }
-  for(let i=1;i<=4;i++){ document.getElementById('conn'+i).classList.toggle('done', i<n); }
+  for(let i=1;i<=5;i++){ document.getElementById('conn'+i).classList.toggle('done', i<n); }
 }
 
 function renderArTrace(){
@@ -2041,7 +2280,7 @@ function renderArTrace(){
     let x='';
     if(i<arState.idx||(i===arState.idx&&arState.running)){
       if(s.r) x+=`<div class="rec">${s.r}</div>`;
-      if(s.seal && i===arState.idx && arState.running) x+=`<div class="seal"><div class="st">${s.gate==='sync'?'Run suspended — awaiting LeanIX sync approval':'Run suspended — awaiting architect'}</div><p>Queued for <b>g.murphy@ea</b>. Resolve it from the approval card in the chat, or from the <b>Approvals</b> queue.</p></div>`;
+      if(s.seal && i===arState.idx && arState.running) x+=`<div class="seal"><div class="st">${s.gate==='sync'?'Run suspended, awaiting LeanIX sync approval':'Run suspended, awaiting architect'}</div><p>Queued for <b>g.murphy@ea</b>. Resolve it from the approval card in the chat, or from the <b>Architect Approvals</b> queue.</p></div>`;
       if(s.stamp) x+=`<div class="stamp"><div class="st">Committed · sealed · attributed</div><dl>
         <dt>run</dt><dd>${arState.runId}</dd><dt>approved by</dt><dd>g.murphy@ea</dd>
         <dt>written as</dt><dd>g.murphy@ea (on-behalf-of)</dd><dt>records</dt><dd>${audit.length} · immutable</dd></dl></div>`;
@@ -2073,6 +2312,11 @@ function addPipelineCardMsg(){
 function advanceAr(){
   renderArTrace(); syncWorkflowVisual(); renderDataFlow(); renderPipelineCard();
   const s=arState.steps[arState.idx];
+  if(s.costStep){
+    setAppStep(3);
+    const sc=arState.scenario;
+    addBotMsg(`💰 Estimated cost for this run: <b>$${s.estCost}</b> (${escapeHtml(sc.role)}, ${sc.workflowSteps.length} pipeline step${sc.workflowSteps.length===1?'':'s'}, billed per run). This is shown to the architect alongside the draft, the agent only runs the rest of the workflow if the run is approved.`,300);
+  }
   if(s.seal){
     arState.running=false; renderArTrace(); syncWorkflowVisual(); renderPipelineCard();
     if(s.gate==='approval') onArApprovalGate(); else onArSecondGate();
@@ -2082,12 +2326,12 @@ function advanceAr(){
   if(arState.idx>=arState.steps.length){
     arState.running=false; renderArTrace(); syncWorkflowVisual(); renderDataFlow(); renderPipelineCard();
     if(arState.phase==='rejected'){
-      setAppStep(3,true);
+      setAppStep(4,true);
       setRunMeta(arState.runId+' · closed · rejected');
       return;
     }
     if(arState.phase==='sync-rejected'){
-      setAppStep(4,true);
+      setAppStep(5,true);
       setRunMeta(arState.runId+' · closed · sync declined');
       return;
     }
@@ -2095,7 +2339,7 @@ function advanceAr(){
        resolves (see revealServiceNow). Everything else (singleGate governance
        decisions, and non-sync custom-output runs) has no further async step,
        so mark the banner fully complete right here. */
-    if(arState.scenario && !arState.scenario.syncsToLeanIX){ setAppStep(6); }
+    if(arState.scenario && !arState.scenario.syncsToLeanIX){ setAppStep(7); }
     setRunMeta(arState.runId+' · complete');
     return;
   }
@@ -2131,11 +2375,11 @@ function syncInlineApprovalCard(qid,action){
 function onArApprovalGate(){
   const sc=arState.scenario;
   const qid='wi-'+Math.floor(Math.random()*9000+1000);
-  queue.unshift({id:qid,app:sc.name,cap:sc.discipline,verd:'Draft ready — '+sc.outputs,conf:sc.conf,sla:'2 days',late:false,arLinked:true,gateType:'approval',convId:arState.convId});
+  queue.unshift({id:qid,app:sc.name,cap:sc.discipline,verd:'Draft ready: '+sc.outputs,conf:sc.conf,sla:'2 days',late:false,arLinked:true,gateType:'approval',convId:arState.convId});
   arState.queueId=qid; arState.phase='awaiting-approval';
   drawQueue();
-  setAppStep(3);
-  addBotMsg('The draft is ready. It needs an architect sign-off before it can move forward — this is mirrored in the <b>Approvals</b> queue, but you can decide right here:',400)
+  setAppStep(4);
+  addBotMsg('The draft is ready. It needs an architect sign-off before it can move forward, this is mirrored in the <b>Architect Approvals</b> queue, but you can decide right here:',400)
     .then(()=>renderInlineApprovalCard(queue.find(x=>x.id===qid)));
   setRunMeta(arState.runId+' · suspended · awaiting architect');
 }
@@ -2144,12 +2388,12 @@ function onArSecondGate(){
   const gateType = sc.syncsToLeanIX ? 'sync' : 'output';
   const qid='wi-'+Math.floor(Math.random()*9000+1000);
   const verd = sc.syncsToLeanIX
-    ? 'Sync to LeanIX — publish '+sc.outputs.toLowerCase()+' and open a follow-up ticket'
-    : 'Release output — deliver '+sc.outputs.toLowerCase()+' to the requester';
+    ? 'Sync to LeanIX, publish '+sc.outputs.toLowerCase()+' and open a follow-up ticket'
+    : 'Release output, deliver '+sc.outputs.toLowerCase()+' to the requester';
   queue.unshift({id:qid,app:sc.name,cap:sc.discipline,verd,conf:sc.conf,sla:'same day',late:false,arLinked:true,gateType,convId:arState.convId});
   arState.queueId=qid; arState.phase='awaiting-sync';
   drawQueue();
-  setAppStep(4);
+  setAppStep(5);
   const msg = sc.syncsToLeanIX
     ? 'Committed and ready to sync. A second architect sign-off will publish this to LeanIX and open the follow-up ticket:'
     : 'Committed and ready to deliver. A second architect sign-off will release the output:';
@@ -2157,7 +2401,7 @@ function onArSecondGate(){
   setRunMeta(arState.runId+' · suspended · awaiting '+(sc.syncsToLeanIX?'sync':'output')+' approval');
 }
 function resumeAfterGateDecision(gateType,action){
-  /* advanceAr() paused on the gate step without incrementing idx — record it
+  /* advanceAr() paused on the gate step without incrementing idx, record it
      and step past it before resuming, otherwise advanceAr() re-evaluates the
      same gate step and re-triggers the gate handler in a loop. */
   const gateStep=arState.steps[arState.idx];
@@ -2170,24 +2414,24 @@ function resumeAfterGateDecision(gateType,action){
       arState.phase='resumed';
       arState.steps=arState.steps.concat(buildPostApprovalSteps(sc));
       renderWorkflowStructure();
-      setAppStep(3);
-      addBotMsg('Approved — resuming the run.',300);
+      setAppStep(4);
+      addBotMsg('Approved, resuming the run.',300);
       setRunMeta(arState.runId+' · resumed · approved');
     } else {
       arState.phase='rejected';
       arState.steps=arState.steps.concat(buildRejectedSteps());
       renderWorkflowStructure();
-      setAppStep(3,true);
-      addBotMsg('Rejected — nothing written to LeanIX. Closing this run.',300);
+      setAppStep(4,true);
+      addBotMsg('Rejected, nothing written to LeanIX. Closing this run.',300);
       setRunMeta(arState.runId+' · closed · rejected');
     }
     renderPipelineCard();
     advanceAr();
-  } else { // second gate (sync or output) — the pre-final step, right before "Run closed"
+  } else { // second gate (sync or output), the pre-final step, right before "Run closed"
     if(action==='approved'){
       arState.phase='synced';
-      setAppStep(4);
-      const msg = sc.syncsToLeanIX ? 'Synced — publishing to LeanIX and opening the follow-up ticket.' : 'Approved — generating and delivering the output.';
+      setAppStep(5);
+      const msg = sc.syncsToLeanIX ? 'Synced, publishing to LeanIX and opening the follow-up ticket.' : 'Approved, generating and delivering the output.';
       addBotMsg(msg,300);
       setRunMeta(arState.runId+' · synced · finalizing');
       renderPipelineCard();
@@ -2195,7 +2439,7 @@ function resumeAfterGateDecision(gateType,action){
       if(sc.syncsToLeanIX){
         revealInventory(sc);
         if(sc.key==='licenseopt') revealSavings(sc);
-        setTimeout(()=>{ setAppStep(5); revealServiceNow(sc); },1200);
+        setTimeout(()=>{ setAppStep(6); revealServiceNow(sc); },1200);
       } else if(sc.output){
         revealOutput(sc);
       }
@@ -2203,8 +2447,8 @@ function resumeAfterGateDecision(gateType,action){
       arState.phase='sync-rejected';
       arState.steps=arState.steps.concat(buildSyncRejectedStep());
       renderWorkflowStructure();
-      setAppStep(4,true);
-      const msg = sc.syncsToLeanIX ? 'Sync declined — the core output stays committed but nothing further is written.' : 'Delivery declined — the core output stays committed but nothing further is written.';
+      setAppStep(5,true);
+      const msg = sc.syncsToLeanIX ? 'Sync declined, the core output stays committed but nothing further is written.' : 'Delivery declined, the core output stays committed but nothing further is written.';
       addBotMsg(msg,300);
       setRunMeta(arState.runId+' · closed · sync declined');
       renderPipelineCard();
@@ -2224,13 +2468,13 @@ function resumeConversationInBackground(conv,gateType,action){
   }
   conv.arState.idx = conv.arState.steps.length;
   conv.arState.running=false;
-  conv.arState.stepN = gateType==='approval'?3:(sc.syncsToLeanIX?5:4);
+  conv.arState.stepN = gateType==='approval'?4:(sc.syncsToLeanIX?6:5);
   conv.arState.stepRejected = action!=='approved';
   let note;
   if(gateType==='sync') note = action==='approved'?'Synced to LeanIX.':'Sync declined; core output stays committed.';
   else if(gateType==='output') note = action==='approved'?'Output generated and delivered.':'Output delivery declined; core output stays committed.';
-  else note = action==='approved'?'Run resumed and completed.':'Run closed — nothing written.';
-  conv.html += `<div class="msg b"><div class="who">fluid</div><div class="bub"><span class="tag ${action==='approved'?'t-ok':'t-bad'}">${action}</span> — decided by <b>g.murphy@ea</b> from the Approvals queue while this chat was in the background. ${note}</div></div>`;
+  else note = action==='approved'?'Run resumed and completed.':'Run closed, nothing written.';
+  conv.html += `<div class="msg b"><div class="who">fluid</div><div class="bub"><span class="tag ${action==='approved'?'t-ok':'t-bad'}">${action}</span>, decided by <b>g.murphy@ea</b> from the Architect Approvals queue while this chat was in the background. ${note}</div></div>`;
 }
 
 /* ==================== CONVERSATIONS (chat history sidebar) ==================== */
@@ -2256,7 +2500,7 @@ function saveActiveConversation(){
 }
 function switchConversation(id){
   if(id===activeConvId) return;
-  if(isBusy()){ addBotMsg('Finish or resolve the pending step in this chat before switching — the run is still advancing.',300); return; }
+  if(isBusy()){ addBotMsg('Finish or resolve the pending step in this chat before switching, the run is still advancing.',300); return; }
   saveActiveConversation();
   const conv=conversations.find(c=>c.id===id); if(!conv) return;
   activeConvId=id;
@@ -2294,7 +2538,7 @@ function renderConvoList(){
   if(!conversations.length){ box.innerHTML='<div class="convo-empty">No conversations yet.</div>'; return; }
   box.innerHTML=conversations.map(c=>`<button class="convo-item ${c.id===activeConvId?'on':''}" onclick="switchConversation('${c.id}')">
     <span class="ct">${escapeHtml(c.title)}</span>
-    <span class="cm"><span>${c.started&&c.arState.scenario?escapeHtml(c.arState.scenario.discipline):'—'}</span><span>${c.createdAt}</span></span>
+    <span class="cm"><span>${c.started&&c.arState.scenario?escapeHtml(c.arState.scenario.discipline):'N/A'}</span><span>${c.createdAt}</span></span>
   </button>`).join('');
 }
 function updateConvTitleFromFirstMessage(text){
@@ -2356,20 +2600,21 @@ function renderSuggestionChipsHtml(){
 }
 function pickSuggestion(key){
   const sc=SCENARIOS.find(s=>s.key===key); if(!sc) return;
-  if(isBusy()){ addBotMsg('This chat already has a run in progress — start a <b>New chat</b> from the sidebar to try another use case in parallel.',300); return; }
+  if(isBusy()){ addBotMsg('This chat already has a run in progress, start a <b>New chat</b> from the sidebar to try another use case in parallel.',300); return; }
   addMsg('you',sc.req,'u');
   updateConvTitleFromFirstMessage(sc.name);
   proposeScenario(sc);
 }
 async function proposeScenario(sc){
   arState.phase='proposing';
-  const totalSteps=sc.workflowSteps.length+5;
-  await addThinkingMsg(`Matching request against known templates… matched "${sc.name}" (${sc.discipline}) with confidence ${sc.conf}. Selecting the ${sc.role}. Planning ${totalSteps} steps: identity resolution → plan selection → ${sc.workflowSteps.join(' → ')} → draft assembly → architect approval.`,1100+Math.floor(Math.random()*400));
+  const totalSteps=sc.workflowSteps.length+6;
+  await addThinkingMsg(`Matching request against known templates… matched "${sc.name}" (${sc.discipline}) with confidence ${sc.conf}. Selecting the ${sc.role}. Planning ${totalSteps} steps: identity resolution → plan selection → ${sc.workflowSteps.join(' → ')} → draft assembly → cost estimation → architect approval.`,1100+Math.floor(Math.random()*400));
   await addBotMsg(`Here's my plan for <b>${sc.name}</b>:
     <ol style="margin:8px 0 0 18px;padding:0;font-size:12.5px;line-height:1.75">
       <li>Resolve requester identity &amp; role</li>
       ${sc.workflowSteps.map(w=>`<li>${escapeHtml(w)}</li>`).join('')}
-      <li>Assemble draft output — ${escapeHtml(sc.outputs)}</li>
+      <li>Assemble draft output, ${escapeHtml(sc.outputs)}</li>
+      <li>Estimate the per-run cost to execute this agent</li>
       <li>Route to <b>g.murphy@ea</b> for approval, right here in this chat</li>
     </ol>
     <div class="plan-actions" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -2381,16 +2626,16 @@ function confirmPlan(btnEl,yes,key){
   const row=btnEl.closest('.plan-actions');
   if(row) row.outerHTML = yes
     ? '<div class="dim" style="font-size:12px;margin-top:10px">▶ Running…</div>'
-    : '<div class="dim" style="font-size:12px;margin-top:10px">✏️ Okay — go ahead and rephrase.</div>';
+    : '<div class="dim" style="font-size:12px;margin-top:10px">✏️ Okay, go ahead and rephrase.</div>';
   if(!yes){
     arState.phase='idle';
     addMsg('you','Let me rephrase that.','u');
-    addBotMsg('No problem — tell me what you need in different words, or pick one of the templatised use cases.',400);
+    addBotMsg('No problem, tell me what you need in different words, or pick one of the templatised use cases.',400);
     return;
   }
   const sc=SCENARIOS.find(s=>s.key===key); if(!sc) return;
   addMsg('you','Run this plan','u');
-  addBotMsg(`Kicking off <b>${sc.name}</b> now — I'll narrate each step below and drop the details into the panel on the right.`,450).then(()=>startAppRequest(sc));
+  addBotMsg(`Kicking off <b>${sc.name}</b> now, I'll narrate each step below and drop the details into the panel on the right.`,450).then(()=>startAppRequest(sc));
 }
 
 let enhanceHintTimer=null;
@@ -2409,7 +2654,7 @@ async function sendChat(){
   addMsg('you',text,'u');
   updateConvTitleFromFirstMessage(text);
   if(isBusy()){
-    await addBotMsg('This chat already has a run in progress — approve or reject the pending step above, or start a <b>New chat</b> from the sidebar to explore another use case in parallel.',450);
+    await addBotMsg('This chat already has a run in progress, approve or reject the pending step above, or start a <b>New chat</b> from the sidebar to explore another use case in parallel.',450);
     return;
   }
   const sc=detectScenario(text);
@@ -2443,7 +2688,7 @@ function startAppRequest(sc){
 
 
 /* ==================== DETAIL PANEL: reveal-driven tabs (presentation only) ====================
-   #invCard and #snowCard now live inside the detail panel. Nothing in the run logic changed —
+   #invCard and #snowCard now live inside the detail panel. Nothing in the run logic changed,
    we just watch their inline display and unlock / activate the matching tab when they appear. */
 (function(){
   const PAIRS=[['invCard','inventory'],['snowCard','servicenow'],['savingsCard','savings'],['outputCard','output']];
@@ -2461,7 +2706,8 @@ function startAppRequest(sc){
 
 /* ==================== REPEATABLE AGENT PATTERNS ==================== */
 const PATTERNS=[
- {key:'cost',name:'Cost & Financial Intelligence Pattern',badge:'SAVE MONEY',
+ {key:'cost',name:'Cost & Financial Intelligence Pattern',badge:'SAVE MONEY',icon:'💰',accent:'var(--teal)',
+  blurb:'Model spend, surface savings, and justify investment before anyone commits budget.',
   useCases:[
    {name:'AI Data Normalization',scenario:'datanorm'},
    {name:'Cost What-If Analysis',scenario:'costwhatif'},
@@ -2469,13 +2715,15 @@ const PATTERNS=[
    {name:'Licensing Optimization',scenario:'licenseopt'},
    {name:'Agentic Asset Classification',scenario:'assetclass'},
    {name:'Application Rationalization & Decommissioning',scenario:'apprational'}]},
- {key:'gov',name:'Governance & Compliance Orchestration Pattern',badge:'SAFE TO AUTOMATE',
+ {key:'gov',name:'Governance & Compliance Orchestration Pattern',badge:'SAFE TO AUTOMATE',icon:'🛡️',accent:'var(--blue)',
+  blurb:'Route requests through review, standards and sign-off, with a human always at the gate.',
   useCases:[
    {name:'Governance Approval Orchestration',scenario:'govapproval'},
    {name:'Automated Solution Reviews',scenario:'solutionreview'},
    {name:'Technology Standards Compliance',scenario:'techstandards'},
    {name:'AI Governance & Model Traceability',scenario:'aigovernance'}]},
- {key:'risk',name:'Continuous Portfolio Risk & Health Monitoring Pattern',badge:'CONTINUED USAGE',
+ {key:'risk',name:'Continuous Portfolio Risk & Health Monitoring Pattern',badge:'CONTINUED USAGE',icon:'📡',accent:'var(--warning)',
+  blurb:'Keep a standing watch on portfolio health, risk exposure and technical debt.',
   useCases:[
    {name:'Application Portfolio Health Monitoring',scenario:'healthmon'},
    {name:'Cyber Impact & Dependency Analysis',scenario:'cyberimpact'},
@@ -2483,6 +2731,42 @@ const PATTERNS=[
    {name:'Technical Debt Management',scenario:'techdebt'},
    {name:'Autonomous Technology Rationalization',scenario:'autonomousrat'}]}
 ];
+let reqOpenPattern=null;
+function renderRequestPatterns(){
+  const box=document.getElementById('reqPatternList'); if(!box) return;
+  box.innerHTML=PATTERNS.map(p=>{
+    const open=reqOpenPattern===p.key;
+    const readyCount=p.useCases.filter(u=>u.scenario||u.goto).length;
+    const ucs=p.useCases.map(u=>{
+      const live=u.scenario||u.goto;
+      const cls='req-uc-btn'+(live?'':' pending');
+      const click=live?`onclick="event.stopPropagation();launchRequestUseCase('${u.scenario||''}','${u.goto||''}')"`:'';
+      return `<button type="button" class="${cls}" ${click} ${live?'':'disabled'}>
+        <span class="req-uc-dot"></span><span>${escapeHtml(u.name)}</span>
+      </button>`;
+    }).join('');
+    return `<div class="req-pattern${open?' open':''}" style="--pattern-accent:${p.accent}">
+      <button type="button" class="req-pattern-head" onclick="toggleRequestPattern('${p.key}')">
+        <span class="rp-name">${escapeHtml(p.name)}</span>
+        <span class="rp-side">
+          <span class="badge">${escapeHtml(p.badge)}</span>
+          <span class="rp-count">${readyCount}/${p.useCases.length} ready</span>
+        </span>
+        <span class="rp-chev">▾</span>
+      </button>
+      <div class="req-pattern-body"><div>${ucs}</div></div>
+    </div>`;
+  }).join('');
+}
+function toggleRequestPattern(key){
+  reqOpenPattern = reqOpenPattern===key ? null : key;
+  renderRequestPatterns();
+}
+function launchRequestUseCase(scenario,goto){
+  if(goto){ go(goto); return; }
+  if(scenario) pickSuggestion(scenario);
+}
+
 let activePattern='cost';
 function renderPatternTabs(){
   document.getElementById('ptabsRow').innerHTML=PATTERNS.map(p=>
@@ -2496,23 +2780,49 @@ function launchUseCase(ev,key,goto){
 }
 function renderPatternBody(){
   const p=PATTERNS.find(x=>x.key===activePattern);
+  const readyCount=p.useCases.filter(u=>u.scenario||u.goto).length;
   const cards=p.useCases.map(u=>{
     const live=u.scenario||u.goto;
     const cls='uc-card'+(live?' live':' pending');
-    const tag=live?'<span class="tag t-ok">Configured — try it</span>':'<span class="tag t-rule">Not yet configured</span>';
+    const tag=live?'<span class="tag t-ok">Configured, try it</span>':'<span class="tag t-rule">Not yet configured</span>';
     const click=live?`onclick="launchUseCase(event,'${u.scenario||''}','${u.goto||''}')"`:'';
     return `<div class="${cls}" ${click}><div class="ucn">${escapeHtml(u.name)}</div>${tag}</div>`;
   }).join('');
   document.getElementById('patternBody').innerHTML=
-   `<p class="pattern-intro">${p.useCases.length} use cases share this pattern's specialist agent roster — see the <b>Agents</b> page for the shared agents behind each one. Every card below is wired into this demo — click one to run it.</p>
-    <div class="uc-grid">${cards}</div>`;
+   `<p class="pattern-intro">${p.useCases.length} use cases share this pattern's specialist agent roster, see the <b>Agents</b> page for the shared agents behind each one. Every card below is wired into this demo, click one to run it. <span class="pattern-ready-count">${readyCount}/${p.useCases.length} ready</span></p>
+    <div class="uc-grid" style="--pattern-accent:${p.accent}">${cards}</div>`;
 }
 function switchPatternTab(key){ activePattern=key; renderPatternTabs(); renderPatternBody(); }
+
+/* ==================== PAGE BANNERS (item 7: one consistent header strip per screen) ====================
+   Rather than hand-edit every page's markup, wrap each page's existing eyebrow/h1/lede
+   triplet into a .page-banner at runtime. Application Request already groups the same
+   three elements inside .ar-pagehead, so that just gets the class added directly. */
+function wrapPageBanners(){
+  document.querySelectorAll('.page').forEach(page=>{
+    if(page.querySelector(':scope > .page-banner')) return;
+    const arHead=page.querySelector(':scope > .ar-pagehead');
+    if(arHead){ arHead.classList.add('page-banner'); return; }
+    const eyebrow=page.querySelector(':scope > .eyebrow');
+    if(!eyebrow) return;
+    const h1=eyebrow.nextElementSibling;
+    if(!h1 || h1.tagName!=='H1') return;
+    const lede=h1.nextElementSibling;
+    const banner=document.createElement('div');
+    banner.className='page-banner';
+    page.insertBefore(banner, eyebrow);
+    banner.appendChild(eyebrow);
+    banner.appendChild(h1);
+    if(lede && lede.classList && lede.classList.contains('lede')) banner.appendChild(lede);
+  });
+}
 
 /* ==================== INIT ==================== */
 renderInventoryTable();
 drawAudit(); drawQueue();
 renderPatternTabs(); renderPatternBody();
+renderRequestPatterns();
+wrapPageBanners();
 newConversation();
 </script>
 </body>
